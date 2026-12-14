@@ -1,0 +1,8 @@
+{
+  "name": "КОНТУР · Ремонт квартир під ключ у Львові",
+  "description": "Професійна бригада ремонту квартир під ключ у Львові. Фіксована ціна, дотримання термінів за договором, гарантія 36 місяців.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
