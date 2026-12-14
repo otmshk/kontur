@@ -441,11 +441,18 @@
     /* Left Media Panel with L-Shaped Top-Right Notch */
     .hero-media-panel {
       position: relative;
-      border-radius: 24px;
-      corner-shape: squircle;
-      overflow: hidden;
       width: 100%;
       min-height: 552px;
+      background: transparent;
+      overflow: visible;
+    }
+
+    .hero-media-stage {
+      position: absolute;
+      inset: 0;
+      border-radius: 24px 0 24px 24px;
+      corner-shape: squircle;
+      overflow: hidden;
       background: var(--surface);
     }
 
@@ -468,10 +475,10 @@
 
     .hero-media-notch {
       position: absolute;
-      top: 0;
-      right: 0;
-      width: 176px;
-      height: 136px;
+      top: -2px;
+      right: -2px;
+      width: 178px;
+      height: 138px;
       background: var(--bg);
       border-bottom-left-radius: 24px;
       corner-shape: squircle;
@@ -481,20 +488,18 @@
 
     .hero-notch-fillet {
       position: absolute;
-      width: 24px;
-      height: 24px;
       pointer-events: none;
       display: block;
     }
 
     .hero-notch-fillet--top {
-      top: 0;
+      top: 2px;
       left: -24px;
     }
 
     .hero-notch-fillet--bottom {
       bottom: -24px;
-      right: 0;
+      right: 2px;
     }
 
     /* Right Text Panel (Sits directly on #E9EAED page background) */
@@ -2670,8 +2675,8 @@
       }
 
       .hero-media-notch {
-        width: 152px;
-        height: 120px;
+        width: 154px;
+        height: 122px;
       }
 
       .hero-title {
@@ -2684,7 +2689,6 @@
     }
 
     @media (max-width: 1040px) {
-
       .nav,
       .header-phone {
         display: none;
@@ -2703,6 +2707,10 @@
       .hero-media-panel {
         min-height: 360px;
         order: 2;
+      }
+
+      .hero-media-stage {
+        border-radius: 24px;
       }
 
       .hero-media-notch {
@@ -2846,6 +2854,9 @@
 
       .hero-media-panel {
         min-height: 280px;
+      }
+
+      .hero-media-stage {
         border-radius: 24px;
         corner-shape: squircle;
       }
@@ -3743,7 +3754,7 @@
       will-change: transform, opacity, filter;
     }
 
-    html.motion-ready .calc-wrapper.is-visible .quiz-step.active .calc-select-grid>div {
+    html.motion-ready .calc-wrapper.is-visible .quiz-step.active .calc-select-grid > div {
       animation: heroBlurUp 0.58s var(--ease-video) calc(var(--step-base, 0ms) + var(--ci, 0) * 75ms) both;
       will-change: transform, opacity, filter;
     }
@@ -3764,7 +3775,7 @@
       will-change: transform, opacity, filter;
     }
 
-    html.motion-ready .calc-result.active .result-breakdown>div {
+    html.motion-ready .calc-result.active .result-breakdown > div {
       animation: heroBlurUp 0.58s var(--ease-video) calc(195ms + var(--ri, 0) * 75ms) both;
       will-change: transform, opacity, filter;
     }
@@ -3778,7 +3789,7 @@
       animation: factoidCardIn 0.72s var(--ease-video) 110ms both;
     }
 
-    html.motion-ready .calc-result.active .result-form>* {
+    html.motion-ready .calc-result.active .result-form > * {
       animation: heroBlurUp 0.56s var(--ease-video) calc(190ms + var(--fi, 0) * 55ms) both;
       will-change: transform, opacity, filter;
     }
@@ -4061,7 +4072,7 @@
       will-change: transform, opacity, filter;
     }
 
-    html.motion-ready .faq-sidebar:not(.is-visible) .faq-cta-block>* {
+    html.motion-ready .faq-sidebar:not(.is-visible) .faq-cta-block > * {
       opacity: 0;
       filter: blur(8px);
       transform: translateY(14px);
@@ -4138,7 +4149,7 @@
     html.motion-ready .cta-blue-card:not(.is-visible) .eyebrow,
     html.motion-ready .cta-blue-card:not(.is-visible) .contact-word,
     html.motion-ready .cta-blue-card:not(.is-visible) p,
-    html.motion-ready .cta-blue-card:not(.is-visible) .cta-form>*,
+    html.motion-ready .cta-blue-card:not(.is-visible) .cta-form > *,
     html.motion-ready .cta-blue-card:not(.is-visible) .cta-messengers-label,
     html.motion-ready .cta-blue-card:not(.is-visible) .messenger-pill {
       opacity: 0;
@@ -4396,14 +4407,14 @@
       .quiz-step.active .styled-range,
       .quiz-step.active .area-preset,
       .quiz-step.active .quiz-check,
-      .quiz-step.active .calc-select-grid>div,
+      .quiz-step.active .calc-select-grid > div,
       .calc-result.active .result-eyebrow,
       .calc-result.active .result-range,
       .calc-result.active .result-summary,
-      .calc-result.active .result-breakdown>div,
+      .calc-result.active .result-breakdown > div,
       .calc-result.active .result-reset-btn,
       .calc-result.active .result-form,
-      .calc-result.active .result-form>*,
+      .calc-result.active .result-form > *,
       .guarantees-head-centered .eyebrow,
       .guarantees-head-centered .guar-word,
       .guarantees-head-centered .section-subtitle,
@@ -4430,7 +4441,7 @@
       .review-bento-card .review-bento-text,
       .faq-head-centered .eyebrow,
       .faq-head-centered .faq-word,
-      .faq-sidebar .faq-cta-block>*,
+      .faq-sidebar .faq-cta-block > *,
       .faq-item,
       .faq-item .faq-q-text,
       .faq-item .faq-icon,
@@ -4439,7 +4450,7 @@
       .cta-blue-card .eyebrow,
       .cta-blue-card .contact-word,
       .cta-blue-card p,
-      .cta-blue-card .cta-form>*,
+      .cta-blue-card .cta-form > *,
       .cta-blue-card .cta-messengers-label,
       .cta-blue-card .messenger-pill,
       .contacts-info-card,
@@ -4543,21 +4554,25 @@
         <div class="hero-split">
           <!-- Left Column: Media Panel with L-Shaped Top-Right Cutout -->
           <div class="hero-media-panel">
-            <img class="hero-bg-fallback" src="https://res.cloudinary.com/perry766/image/upload/v1797084853/1_1.jpg"
-              alt="Сучасний інтер’єр квартири у Львові після ремонту КОНТУР" referrerPolicy="no-referrer" />
-            <video class="hero-bg" autoplay muted loop playsinline preload="auto"
-              poster="https://res.cloudinary.com/perry766/image/upload/v1797084853/1_1.jpg">
-              <source src="https://res.cloudinary.com/perry766/video/upload/v1797084566/process.mp4" type="video/mp4" />
-            </video>
-            <div class="hero-scrim"></div>
+            <div class="hero-media-stage">
+              <img class="hero-bg-fallback"
+                src="https://res.cloudinary.com/perry766/image/upload/v1797084853/1_1.jpg"
+                alt="Сучасний інтер’єр квартири у Львові після ремонту КОНТУР"
+                referrerPolicy="no-referrer" />
+              <video class="hero-bg" autoplay muted loop playsinline preload="auto"
+                poster="https://res.cloudinary.com/perry766/image/upload/v1797084853/1_1.jpg">
+                <source src="https://res.cloudinary.com/perry766/video/upload/v1797084566/process.mp4" type="video/mp4" />
+              </video>
+              <div class="hero-scrim"></div>
+            </div>
             <div class="hero-media-notch" aria-hidden="true">
-              <svg class="hero-notch-fillet hero-notch-fillet--top" width="24" height="24" viewBox="0 0 24 24"
+              <svg class="hero-notch-fillet hero-notch-fillet--top" width="25" height="24" viewBox="0 0 25 24"
                 fill="none">
-                <path d="M0 0 A24 24 0 0 1 24 24 V0 H0 Z" fill="#E9EAED" />
+                <path d="M0 0 A24 24 0 0 1 24 24 H25 V0 H0 Z" fill="#E9EAED" />
               </svg>
-              <svg class="hero-notch-fillet hero-notch-fillet--bottom" width="24" height="24" viewBox="0 0 24 24"
+              <svg class="hero-notch-fillet hero-notch-fillet--bottom" width="24" height="25" viewBox="0 -1 24 25"
                 fill="none">
-                <path d="M0 0 A24 24 0 0 1 24 24 V0 H0 Z" fill="#E9EAED" />
+                <path d="M0 0 A24 24 0 0 1 24 24 V-1 H0 Z" fill="#E9EAED" />
               </svg>
             </div>
           </div>
@@ -4565,12 +4580,8 @@
           <!-- Right Column: Content Directly on #E9EAED Background -->
           <div class="hero-content-panel">
             <h1 class="hero-title">
-              <span class="hero-title-top"><span class="word-reveal" style="--wi:0">Ремонт</span> <span
-                  class="word-reveal" style="--wi:1">квартир</span></span>
-              <span class="hero-title-bottom"><span class="hero-accent-blue"><span class="word-reveal"
-                    style="--wi:2">під</span> <span class="word-reveal" style="--wi:3">ключ</span></span> <span
-                  class="word-reveal" style="--wi:4">у</span> <span class="word-reveal"
-                  style="--wi:5">Львові</span></span>
+              <span class="hero-title-top"><span class="word-reveal" style="--wi:0">Ремонт</span> <span class="word-reveal" style="--wi:1">квартир</span></span>
+              <span class="hero-title-bottom"><span class="hero-accent-blue"><span class="word-reveal" style="--wi:2">під</span> <span class="word-reveal" style="--wi:3">ключ</span></span> <span class="word-reveal" style="--wi:4">у</span> <span class="word-reveal" style="--wi:5">Львові</span></span>
             </h1>
 
             <p class="hero-subtitle">
@@ -4585,8 +4596,7 @@
                   <!-- HUGEICONS ARROW-UP-RIGHT-01 SVG: замініть на власний SVG за потреби -->
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M17 7L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-                    <path
-                      d="M11 6.13151C11 6.13151 16.6335 5.65662 17.4885 6.51153C18.3434 7.36645 17.8684 13 17.8684 13"
+                    <path d="M11 6.13151C11 6.13151 16.6335 5.65662 17.4885 6.51153C18.3434 7.36645 17.8684 13 17.8684 13"
                       stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                   </svg>
                 </span>
@@ -4621,8 +4631,7 @@
         <!-- Factoid Card (Exact Copy from Reference) -->
         <div class="hero-factoid-card">
           <div class="hero-factoid-head">
-            <h2><span class="factoid-word" style="--wi:0">Власна</span> <span class="factoid-word"
-                style="--wi:1">бригада</span></h2>
+            <h2><span class="factoid-word" style="--wi:0">Власна</span> <span class="factoid-word" style="--wi:1">бригада</span></h2>
             <p>Працюємо без посередників у всіх районах Львова</p>
           </div>
           <div class="hero-metrics-row">
@@ -4631,9 +4640,8 @@
               <div class="hero-metric-label">років у Львові</div>
             </div>
             <div class="hero-metric-item" style="--mi:1">
-              <div class="hero-metric-val tabular" data-count-target="14500" data-count-suffix="+ м²"
-                data-count-space="true">14 500+ м²</div>
-              <div class="hero-metric-label">відремонтованих площ</div>
+              <div class="hero-metric-val tabular" data-count-target="14500" data-count-suffix="+ м²" data-count-space="true">14 500+ м²</div>
+              <div class="hero-metric-label">відремонтованих площ у Львові</div>
             </div>
             <div class="hero-metric-item" style="--mi:2">
               <div class="hero-metric-val tabular">0₴</div>
@@ -4653,8 +4661,7 @@
       <div class="container">
         <div class="projects-head-centered">
           <span class="eyebrow">01 / Портфоліо у Львові</span>
-          <h2 class="section-title"><span class="proj-word" style="--wi:0">Реалізовані</span> <span class="proj-word"
-              style="--wi:1">проєкти</span></h2>
+          <h2 class="section-title"><span class="proj-word" style="--wi:0">Реалізовані</span> <span class="proj-word" style="--wi:1">проєкти</span></h2>
         </div>
 
         <div class="filter-bar" role="tablist" aria-label="Фільтр проєктів">
@@ -4676,10 +4683,7 @@
       <div class="container">
         <div class="process-head-centered">
           <span class="eyebrow">02 / Прозорий процес</span>
-          <h2 class="section-title"><span class="proc-word" style="--wi:0">Ремонт</span> <span class="proc-word"
-              style="--wi:1">під</span> <span class="proc-word" style="--wi:2">ключ:</span> <span class="proc-word"
-              style="--wi:3">як</span> <span class="proc-word" style="--wi:4">це</span> <span class="proc-word"
-              style="--wi:5">працює</span></h2>
+          <h2 class="section-title"><span class="proc-word" style="--wi:0">Ремонт</span> <span class="proc-word" style="--wi:1">під</span> <span class="proc-word" style="--wi:2">ключ:</span> <span class="proc-word" style="--wi:3">як</span> <span class="proc-word" style="--wi:4">це</span> <span class="proc-word" style="--wi:5">працює</span></h2>
           <p class="section-subtitle">Ви затверджуєте кошторис на старті та отримуєте щотижневі фотозвіти у Telegram.
             Усе інше — наша відповідальність.</p>
         </div>
@@ -4696,8 +4700,8 @@
               </video>
             </div>
             <div class="process-media-notch process-media-notch--top" aria-hidden="true">
-              <svg class="process-notch-fillet process-notch-fillet--top-left" width="25" height="24"
-                viewBox="0 0 25 24" fill="none">
+              <svg class="process-notch-fillet process-notch-fillet--top-left" width="25" height="24" viewBox="0 0 25 24"
+                fill="none">
                 <path d="M0 0 A24 24 0 0 1 24 24 H25 V0 H0 Z" fill="#E9EAED" />
               </svg>
               <svg class="process-notch-fillet process-notch-fillet--top-right" width="24" height="25"
@@ -4723,8 +4727,7 @@
               <div class="process-step-num">01</div>
               <div>
                 <h3 class="process-step-title">Заявка і виїзд інженера</h3>
-                <p class="process-step-desc">Приїжджаємо у зручний час, робимо лазерні заміри, оцінюємо стан приміщення
-                  та
+                <p class="process-step-desc">Приїжджаємо у зручний час, робимо лазерні заміри, оцінюємо стан приміщення та
                   враховуємо ваші побажання.</p>
               </div>
             </article>
@@ -4841,9 +4844,7 @@
         <div class="calc-wrapper">
           <div class="calc-head-centered">
             <span class="eyebrow">03 / Онлайн-розрахунок</span>
-            <h2 class="section-title"><span class="calc-word" style="--wi:0">Розрахуйте</span> <span class="calc-word"
-                style="--wi:1">орієнтовний</span> <span class="calc-word" style="--wi:2">бюджет</span> <span
-                class="calc-word" style="--wi:3">ремонту</span></h2>
+            <h2 class="section-title"><span class="calc-word" style="--wi:0">Розрахуйте</span> <span class="calc-word" style="--wi:1">орієнтовний</span> <span class="calc-word" style="--wi:2">бюджет</span> <span class="calc-word" style="--wi:3">ремонту</span></h2>
           </div>
 
           <div class="calc-meta-row" id="calcMetaRow">
@@ -4863,14 +4864,14 @@
             <!-- Step 1 -->
             <div class="quiz-step active" data-step="1" data-question="1. Який у вас тип об’єкта?">
               <div class="quiz-options">
-                <button type="button" class="quiz-option selected" style="--ci:0" data-group="propertyType"
-                  data-value="newbuild" data-mult="1">
+                <button type="button" class="quiz-option selected" style="--ci:0" data-group="propertyType" data-value="newbuild"
+                  data-mult="1">
                   <span class="quiz-opt-title">Новобудова (0 цикл)</span>
                   <span class="quiz-opt-desc">Квартира від забудовника зі стяжкою або без неї, сучасні
                     комунікації.</span>
                 </button>
-                <button type="button" class="quiz-option" style="--ci:1" data-group="propertyType"
-                  data-value="secondary" data-mult="1.12">
+                <button type="button" class="quiz-option" style="--ci:1" data-group="propertyType" data-value="secondary"
+                  data-mult="1.12">
                   <span class="quiz-opt-title">Вторинне житло</span>
                   <span class="quiz-opt-desc">Цегляні, панельні чи чеські будинки з необхідністю демонтажу старого
                     ремонту.</span>
@@ -4902,20 +4903,18 @@
             <!-- Step 3 -->
             <div class="quiz-step" data-step="3" data-question="3. Оберіть формат ремонту">
               <div class="quiz-options">
-                <button type="button" class="quiz-option" style="--ci:0" data-group="repairTier" data-value="base"
-                  data-rate="240">
+                <button type="button" class="quiz-option" style="--ci:0" data-group="repairTier" data-value="base" data-rate="240">
                   <span class="quiz-opt-title">Базовий / Під оренду</span>
                   <span class="quiz-opt-desc">Рівні стіни під шпалери або фарбування, ламінат, стандартна електрика й
                     сантехніка.</span>
                 </button>
-                <button type="button" class="quiz-option selected" style="--ci:1" data-group="repairTier"
-                  data-value="capital" data-rate="320">
+                <button type="button" class="quiz-option selected" style="--ci:1" data-group="repairTier" data-value="capital"
+                  data-rate="320">
                   <span class="quiz-opt-title">Капітальний під ключ</span>
                   <span class="quiz-opt-desc">Фарбування стін, тепла підлога, колекторна сантехніка, великоформатна
                     плитка, приховані двері.</span>
                 </button>
-                <button type="button" class="quiz-option" style="--ci:2" data-group="repairTier" data-value="designer"
-                  data-rate="420">
+                <button type="button" class="quiz-option" style="--ci:2" data-group="repairTier" data-value="designer" data-rate="420">
                   <span class="quiz-opt-title">Дизайнерський преміум</span>
                   <span class="quiz-opt-desc">Тіньові профілі, магнітні треки, мікроцемент, шпон, нестандартні
                     архітектурні вузли.</span>
@@ -5034,8 +5033,7 @@
 
               <form class="result-form" id="quizLeadForm">
                 <h4 style="--fi:0">Отримайте детальний кошторис у PDF</h4>
-                <p style="--fi:1">Інженер перевірить ваші параметри й надішле розгорнутий приклад кошторису по кожному
-                  етапу в
+                <p style="--fi:1">Інженер перевірить ваші параметри й надішле розгорнутий приклад кошторису по кожному етапу в
                   месенджер.</p>
                 <input type="text" class="input-light" style="--fi:2" placeholder="Ваше ім’я" required />
                 <input type="tel" class="input-light" style="--fi:3" placeholder="+38(0__) ___-__-__" required />
@@ -5045,8 +5043,7 @@
                     <!-- HUGEICONS ARROW-UP-RIGHT-01 SVG -->
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M17 7L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-                      <path
-                        d="M11 6.13151C11 6.13151 16.6335 5.65662 17.4885 6.51153C18.3434 7.36645 17.8684 13 17.8684 13"
+                      <path d="M11 6.13151C11 6.13151 16.6335 5.65662 17.4885 6.51153C18.3434 7.36645 17.8684 13 17.8684 13"
                         stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                   </span>
@@ -5084,9 +5081,7 @@
       <div class="container">
         <div class="guarantees-head-centered">
           <span class="eyebrow">04 / Юридичний захист</span>
-          <h2 class="section-title"><span class="guar-word" style="--wi:0">Гарантії</span> <span class="guar-word"
-              style="--wi:1">та</span> <span class="guar-word" style="--wi:2">прозорий</span> <span class="guar-word"
-              style="--wi:3">договір</span></h2>
+          <h2 class="section-title"><span class="guar-word" style="--wi:0">Гарантії</span> <span class="guar-word" style="--wi:1">та</span> <span class="guar-word" style="--wi:2">прозорий</span> <span class="guar-word" style="--wi:3">договір</span></h2>
           <p class="section-subtitle">Знімаємо головні страхи ремонту: ціна не виросте «в процесі», а гроші ви сплачуєте
             лише за прийняту роботу.</p>
         </div>
@@ -5125,8 +5120,7 @@
               Львові.</p>
           </div>
           <div class="docs-actions">
-            <button type="button" class="btn btn-dark" style="--di:0" id="openContractModal">Переглянути зразок
-              договору</button>
+            <button type="button" class="btn btn-dark" style="--di:0" id="openContractModal">Переглянути зразок договору</button>
             <button type="button" class="btn btn-white" style="--di:1" id="openEstimateModal">Приклад кошторису</button>
           </div>
         </div>
@@ -5138,9 +5132,7 @@
       <div class="container">
         <div class="team-head-centered">
           <span class="eyebrow">05 / Хто працює над проєктом</span>
-          <h2 class="section-title"><span class="team-word" style="--wi:0">Люди,</span> <span class="team-word"
-              style="--wi:1">яким</span> <span class="team-word" style="--wi:2">ви</span> <span class="team-word"
-              style="--wi:3">довіряєте</span> <span class="team-word" style="--wi:4">ключі</span></h2>
+          <h2 class="section-title"><span class="team-word" style="--wi:0">Люди,</span> <span class="team-word" style="--wi:1">яким</span> <span class="team-word" style="--wi:2">ви</span> <span class="team-word" style="--wi:3">довіряєте</span> <span class="team-word" style="--wi:4">ключі</span></h2>
           <p class="section-subtitle">За кожним ремонтом стоїть закріплена команда спеціалістів із будівельною освітою
             та досвідом понад 8 років.</p>
         </div>
@@ -5154,8 +5146,7 @@
             <div class="team-body">
               <h3 class="team-name">Тарас Ковальчук</h3>
               <div class="team-role">Бригадир · керівник об’єктів</div>
-              <p class="team-bio">12 років у будівництві, випускник Львівської політехніки. Контролює технологію
-                чорнових
+              <p class="team-bio">12 років у будівництві, випускник Львівської політехніки. Контролює технологію чорнових
                 та чистових робіт, щотижня особисто приймає вузли на об’єктах.</p>
             </div>
           </article>
@@ -5181,8 +5172,7 @@
             <div class="team-body">
               <h3 class="team-name">Олена Савченко</h3>
               <div class="team-role">Менеджерка проєктів та комплектації</div>
-              <p class="team-bio">Веде ваш кошторис, графік поставок матеріалів без простоїв, надсилає щотижневі фото-
-                та
+              <p class="team-bio">Веде ваш кошторис, графік поставок матеріалів без простоїв, надсилає щотижневі фото- та
                 відеозвіти і узгоджує замовлення чистових позицій зі знижками.</p>
             </div>
           </article>
@@ -5195,8 +5185,7 @@
       <div class="container">
         <div class="reviews-head-centered">
           <span class="eyebrow">06 / Репутація у Львові</span>
-          <h2 class="section-title"><span class="rev-word" style="--wi:0">Відгуки</span> <span class="rev-word"
-              style="--wi:1">власників</span> <span class="rev-word" style="--wi:2">квартир</span></h2>
+          <h2 class="section-title"><span class="rev-word" style="--wi:0">Відгуки</span> <span class="rev-word" style="--wi:1">власників</span> <span class="rev-word" style="--wi:2">квартир</span></h2>
         </div>
 
         <div class="reviews-bento">
@@ -5261,10 +5250,7 @@
       <div class="container">
         <div class="faq-head-centered">
           <span class="eyebrow">07 / Часті запитання</span>
-          <h2 class="section-title"><span class="faq-word" style="--wi:0">Усе,</span> <span class="faq-word"
-              style="--wi:1">що</span> <span class="faq-word" style="--wi:2">важливо</span> <span class="faq-word"
-              style="--wi:3">знати</span> <span class="faq-word" style="--wi:4">перед</span> <span class="faq-word"
-              style="--wi:5">стартом</span></h2>
+          <h2 class="section-title"><span class="faq-word" style="--wi:0">Усе,</span> <span class="faq-word" style="--wi:1">що</span> <span class="faq-word" style="--wi:2">важливо</span> <span class="faq-word" style="--wi:3">знати</span> <span class="faq-word" style="--wi:4">перед</span> <span class="faq-word" style="--wi:5">стартом</span></h2>
         </div>
 
         <div class="faq-grid">
@@ -5285,8 +5271,7 @@
                 <span class="faq-icon" aria-hidden="true">
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                     <path d="M3 8H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-                    <path class="faq-v-line" d="M8 3V13" stroke="currentColor" stroke-width="1.6"
-                      stroke-linecap="round" />
+                    <path class="faq-v-line" d="M8 3V13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
                   </svg>
                 </span>
               </button>
@@ -5305,15 +5290,13 @@
                 <span class="faq-icon" aria-hidden="true">
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                     <path d="M3 8H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-                    <path class="faq-v-line" d="M8 3V13" stroke="currentColor" stroke-width="1.6"
-                      stroke-linecap="round" />
+                    <path class="faq-v-line" d="M8 3V13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
                   </svg>
                 </span>
               </button>
               <div class="faq-body">
                 <div class="faq-body-inner">
-                  При капітальному ремонті «під ключ» проживати в квартирі не можна, адже ми повністю перекриваємо воду
-                  на
+                  При капітальному ремонті «під ключ» проживати в квартирі не можна, адже ми повністю перекриваємо воду на
                   період розводки сантехніки, знеструмлюємо щиток та заливаємо стяжку. Якщо ж потрібен локальний
                   косметичний ремонт однієї кімнати — обговоримо безпечний графік окремо.
                 </div>
@@ -5326,16 +5309,14 @@
                 <span class="faq-icon" aria-hidden="true">
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                     <path d="M3 8H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-                    <path class="faq-v-line" d="M8 3V13" stroke="currentColor" stroke-width="1.6"
-                      stroke-linecap="round" />
+                    <path class="faq-v-line" d="M8 3V13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
                   </svg>
                 </span>
               </button>
               <div class="faq-body">
                 <div class="faq-body-inner">
                   Усі чорнові матеріали (суміші Knauf, кабель ЗЗЦМ, труби Rehau, гіпсокартон) ми замовляємо самі за
-                  оптовими цінами партнерських баз у Львові, організовуємо доставку та підйом на поверх. Чистові
-                  матеріали
+                  оптовими цінами партнерських баз у Львові, організовуємо доставку та підйом на поверх. Чистові матеріали
                   ви обираєте з нашою менеджеркою або за дизайн-проєктом, а приймаємо й перевіряємо їх на об’єкті ми.
                 </div>
               </div>
@@ -5347,15 +5328,13 @@
                 <span class="faq-icon" aria-hidden="true">
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                     <path d="M3 8H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-                    <path class="faq-v-line" d="M8 3V13" stroke="currentColor" stroke-width="1.6"
-                      stroke-linecap="round" />
+                    <path class="faq-v-line" d="M8 3V13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
                   </svg>
                 </span>
               </button>
               <div class="faq-body">
                 <div class="faq-body-inner">
-                  Так, дотримуємося правил ЖК та міського режиму тиші (у будні з 09:00 до 18:00 з перервою на обідню
-                  тишу
+                  Так, дотримуємося правил ЖК та міського режиму тиші (у будні з 09:00 до 18:00 з перервою на обідню тишу
                   в новобудовах, без шумних робіт у вихідні). Сміття фасуємо у мішки й регулярно вивозимо вантажним
                   транспортом на офіційний полігон, підтримуючи чистоту в під’їзді.
                 </div>
@@ -5373,8 +5352,7 @@
           <div class="cta-blue-card">
             <div>
               <span class="eyebrow">08 / Запис на замір</span>
-              <h2><span class="contact-word" style="--wi:0">Обговоримо</span> <span class="contact-word"
-                  style="--wi:1">вашу</span> <span class="contact-word" style="--wi:2">квартиру?</span></h2>
+              <h2><span class="contact-word" style="--wi:0">Обговоримо</span> <span class="contact-word" style="--wi:1">вашу</span> <span class="contact-word" style="--wi:2">квартиру?</span></h2>
               <p>Залиште номер телефону — інженер передзвонить протягом 15 хвилин, зорієнтує по вартості й узгодить
                 зручний час для безкоштовного заміру.</p>
 
@@ -5387,8 +5365,7 @@
                     <!-- HUGEICONS ARROW-UP-RIGHT-01 SVG: замініть на власний SVG за потреби -->
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M17 7L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-                      <path
-                        d="M11 6.13151C11 6.13151 16.6335 5.65662 17.4885 6.51153C18.3434 7.36645 17.8684 13 17.8684 13"
+                      <path d="M11 6.13151C11 6.13151 16.6335 5.65662 17.4885 6.51153C18.3434 7.36645 17.8684 13 17.8684 13"
                         stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                   </span>
@@ -5399,11 +5376,10 @@
             <div>
               <div class="cta-messengers-label">Або напишіть напряму у месенджер:</div>
               <div class="messengers-row">
-                <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="messenger-pill"
-                  style="--mpi:0">Telegram</a>
+                <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="messenger-pill" style="--mpi:0">Telegram</a>
                 <a href="viber://chat" class="messenger-pill" style="--mpi:1">Viber</a>
-                <a href="https://wa.me/380674128890" target="_blank" rel="noopener noreferrer" class="messenger-pill"
-                  style="--mpi:2">WhatsApp</a>
+                <a href="https://wa.me/380674128890" target="_blank" rel="noopener noreferrer"
+                  class="messenger-pill" style="--mpi:2">WhatsApp</a>
               </div>
             </div>
           </div>
@@ -5497,8 +5473,8 @@
                   d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />
               </svg>
             </a>
-            <a href="https://x.com/" target="_blank" rel="noopener noreferrer" class="footer-social-btn" style="--fsi:2"
-              aria-label="X">
+            <a href="https://x.com/" target="_blank" rel="noopener noreferrer" class="footer-social-btn"
+              style="--fsi:2" aria-label="X">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path
                   d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
