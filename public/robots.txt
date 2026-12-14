@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO: замініть домен на ваш реальний домен перед публікацією
+Sitemap: https://kontur-lviv.ua/sitemap.xml
