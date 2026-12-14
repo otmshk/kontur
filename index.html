@@ -8,12 +8,12 @@
   <meta name="description"
     content="Професійна бригада ремонту квартир під ключ у Львові: фіксована ціна в договорі, закупівля матеріалів, терміни з неустойкою та гарантія 36 місяців." />
   <meta name="theme-color" content="#E9EAED" />
-
-  <link rel="canonical" href="https://otmshk.github.io/kontur/" />
+  <!-- TODO: замініть https://kontur-lviv.ua/ на ваш реальний домен перед публікацією -->
+  <link rel="canonical" href="https://kontur-lviv.ua/" />
   <link rel="icon" type="image/png" sizes="32x32"
-    href="https://res.cloudinary.com/perry766/image/upload/v1797257350/favicon-32x32.png" />
+    href="https://res.cloudinary.com/perry766/image/upload/v1797256734/favicon-32x32.png" />
   <link rel="shortcut icon" type="image/png"
-    href="https://res.cloudinary.com/perry766/image/upload/v1797257350/favicon-32x32.png" />
+    href="https://res.cloudinary.com/perry766/image/upload/v1797256734/favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
   <meta property="og:title" content="КОНТУР — Ремонт квартир під ключ у Львові за фіксованою ціною" />
@@ -22,7 +22,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="КОНТУР" />
   <meta property="og:locale" content="uk_UA" />
-  <meta property="og:url" content="https://otmshk.github.io/kontur/" />
+  <meta property="og:url" content="https://kontur-lviv.ua/" />
   <meta property="og:image"
     content="https://res.cloudinary.com/perry766/image/upload/f_jpg,q_85,w_1200,h_630,c_fill,g_auto/v1797084853/1_1.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -35,12 +35,23 @@
   <meta name="twitter:image"
     content="https://res.cloudinary.com/perry766/image/upload/f_jpg,q_85,w_1200,h_630,c_fill,g_auto/v1797084853/1_1.jpg" />
 
-  <!-- Sans-Serif Swiss Typography (only weights used in styles) -->
+  <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+  <link rel="preload" as="image" fetchpriority="high"
+    href="https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_720,c_limit/v1797084853/1_1.jpg"
+    imagesrcset="https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_480,c_limit/v1797084853/1_1.jpg 480w, https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_720,c_limit/v1797084853/1_1.jpg 720w, https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_960,c_limit/v1797084853/1_1.jpg 960w, https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_1280,c_limit/v1797084853/1_1.jpg 1280w"
+    imagesizes="(max-width: 1040px) calc(100vw - 48px), (max-width: 1320px) 520px, 624px" />
+
+  <!-- Sans-Serif Swiss Typography (non-render-blocking preload + swap) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
+  <link rel="preload" as="style"
     href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400&family=Fira+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet" />
+    onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400&family=Fira+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet" />
+  </noscript>
 
   <!-- Schema.org Structured Data (LocalBusiness + FAQPage) -->
   <!-- TODO: оновіть url та sameAs на реальний домен та соцмережі після запуску -->
@@ -576,6 +587,15 @@
       object-position: center;
     }
 
+    .hero-bg {
+      opacity: 0;
+      transition: opacity 0.36s ease;
+    }
+
+    .hero-bg.is-ready {
+      opacity: 1;
+    }
+
     .hero-scrim {
       position: absolute;
       inset: 0;
@@ -818,51 +838,6 @@
       max-width: 184px;
     }
 
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 1.4fr;
-      gap: 48px;
-      align-items: start;
-    }
-
-    .metrics-lead h2 {
-      font-size: 32px;
-      font-weight: 700;
-      margin-bottom: 16px;
-    }
-
-    .metrics-lead p {
-      color: var(--ink-secondary);
-      font-size: 16px;
-      max-width: 440px;
-    }
-
-    .metrics-numbers {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-    }
-
-    .metric-item {
-      padding-left: 24px;
-      border-left: 1px solid var(--border);
-    }
-
-    .metric-val {
-      font-family: 'Fira Sans', sans-serif;
-      font-size: clamp(32px, 3vw, 40px);
-      font-weight: 800;
-      color: var(--ink);
-      line-height: 1;
-      margin-bottom: 8px;
-    }
-
-    .metric-label {
-      font-size: 14px;
-      color: var(--ink-secondary);
-      line-height: 1.4;
-    }
-
     /* 3. PORTFOLIO PROJECTS */
     .projects-section {
       background: transparent;
@@ -907,7 +882,6 @@
       font-size: 16px;
       font-weight: 400;
       cursor: pointer;
-      transition: all var(--transition);
     }
 
     .filter-btn:hover {
@@ -973,24 +947,19 @@
       width: 100%;
       height: 100%;
       opacity: 0;
-      filter: blur(8px);
       transform: scale(1.048);
       z-index: 1;
       pointer-events: none;
-      will-change: opacity, transform, filter;
       transition: opacity 0.52s var(--ease-video) 0ms,
-        transform 0.58s var(--ease-video) 0ms,
-        filter 0.52s var(--ease-video) 0ms;
+        transform 0.58s var(--ease-video) 0ms;
     }
 
     .project-media-layer.is-active {
       opacity: 1;
-      filter: blur(0px);
       transform: scale(1);
       z-index: 2;
       transition: opacity 0.64s var(--ease-video) 35ms,
-        transform 0.72s var(--ease-video) 35ms,
-        filter 0.64s var(--ease-video) 35ms;
+        transform 0.72s var(--ease-video) 35ms;
     }
 
     .project-media img {
@@ -1010,7 +979,8 @@
       bottom: 16px;
       right: 16px;
       z-index: 3;
-      display: inline-flex;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       background: rgba(11, 15, 20, 0.86);
       backdrop-filter: blur(8px);
       border-radius: 999px;
@@ -1023,23 +993,17 @@
       top: 4px;
       bottom: 4px;
       left: 4px;
-      width: 0;
+      width: calc(50% - 4px);
       border-radius: 999px;
       background: var(--accent-primary);
       z-index: 0;
       pointer-events: none;
-      opacity: 0;
-      transition: transform 0.48s var(--ease-video),
-        width 0.48s var(--ease-video),
-        opacity 0.24s var(--ease-video);
+      transform: translateX(0);
+      transition: transform 0.42s var(--ease-video);
     }
 
-    .ba-toggle.has-indicator .ba-toggle-indicator {
-      opacity: 1;
-    }
-
-    .ba-toggle.no-slide .ba-toggle-indicator {
-      transition: none;
+    .ba-toggle.is-before .ba-toggle-indicator {
+      transform: translateX(100%);
     }
 
     .ba-toggle button {
@@ -1050,26 +1014,19 @@
       color: #ffffff;
       font-size: 14px;
       font-weight: 500;
-      padding: 6px 14px;
+      padding: 6px 16px;
+      text-align: center;
       border-radius: 999px;
       cursor: pointer;
-      transition: color 0.36s var(--ease-video),
-        transform 0.28s var(--ease-video),
-        background-color 0.28s var(--ease-video);
+      transition: color 0.32s var(--ease-video),
+        transform 0.24s var(--ease-video);
     }
 
     .ba-toggle button:active {
       transform: scale(0.95);
     }
 
-    .ba-toggle:not(.has-indicator) button.active {
-      background: var(--accent-primary);
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    .ba-toggle.has-indicator button.active {
-      background: transparent;
+    .ba-toggle button.active {
       color: var(--ink);
       font-weight: 600;
     }
@@ -1413,10 +1370,12 @@
 
     .calc-bar-fill {
       height: 100%;
+      width: 100%;
       background: var(--accent-blue);
-      width: 20%;
       border-radius: 999px;
-      transition: width 0.62s cubic-bezier(0.16, 1, 0.3, 1);
+      transform-origin: left center;
+      transform: scaleX(0.2);
+      transition: transform 0.62s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .calc-panel {
@@ -1432,18 +1391,6 @@
 
     .quiz-step.active {
       display: block;
-    }
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
     }
 
     .quiz-question {
@@ -1846,25 +1793,6 @@
     .result-form .hero-cta-primary {
       align-self: flex-start;
       margin-top: 4px;
-    }
-
-    .input-dark {
-      width: 100%;
-      padding: 14px 16px;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.08);
-      color: #ffffff;
-      font-size: 16px;
-      outline: none;
-    }
-
-    .input-dark::placeholder {
-      color: rgba(255, 255, 255, 0.5);
-    }
-
-    .input-dark:focus {
-      border-color: #ffffff;
     }
 
     /* 6. GUARANTEES & CONTRACT */
@@ -2303,7 +2231,6 @@
       letter-spacing: -0.02em;
       color: var(--ink);
       cursor: pointer;
-      transition: padding-bottom 0.44s var(--ease-video);
     }
 
     .faq-item.open .faq-trigger {
@@ -2359,15 +2286,13 @@
       line-height: 24px;
       opacity: 0;
       transform: translateY(8px);
-      filter: blur(4px);
-      transition: opacity 0.22s var(--ease-video), transform 0.26s var(--ease-video), filter 0.22s var(--ease-video);
+      transition: opacity 0.22s var(--ease-video), transform 0.26s var(--ease-video);
     }
 
     .faq-item.open .faq-body-inner {
       opacity: 1;
       transform: translateY(0);
-      filter: blur(0);
-      transition: opacity 0.46s var(--ease-video) 80ms, transform 0.48s var(--ease-video) 60ms, filter 0.46s var(--ease-video) 80ms;
+      transition: opacity 0.46s var(--ease-video) 80ms, transform 0.48s var(--ease-video) 60ms;
     }
 
     /* 10. CONTACTS & FOOTER CTA */
@@ -2772,7 +2697,7 @@
       opacity: 0;
       transform: translateY(14px);
       pointer-events: none;
-      transition: all 0.3s ease;
+      transition: opacity 0.3s ease, transform 0.3s ease;
     }
 
     .toast.show {
@@ -2851,15 +2776,6 @@
         grid-template-columns: repeat(2, 1fr);
         justify-content: start;
         gap: 24px;
-      }
-
-      .metrics-grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
-      }
-
-      .metrics-numbers {
-        grid-template-columns: repeat(2, 1fr);
       }
 
       .projects-grid {
@@ -3388,25 +3304,21 @@
     @keyframes headerItemIn {
       from {
         opacity: 0;
-        filter: blur(5px);
         transform: translateY(-6px);
       }
 
       to {
         opacity: 1;
-        filter: blur(0);
         transform: translateY(0);
       }
     }
 
     @keyframes heroMediaPanelIn {
       from {
-        opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(8px);
       }
 
       to {
-        opacity: 1;
         transform: translateY(0);
       }
     }
@@ -3424,13 +3336,11 @@
     @keyframes wordBlurReveal {
       from {
         opacity: 0;
-        filter: blur(10px);
         transform: translateY(12px);
       }
 
       to {
         opacity: 1;
-        filter: blur(0);
         transform: translateY(0);
       }
     }
@@ -3438,13 +3348,11 @@
     @keyframes heroBlurUp {
       from {
         opacity: 0;
-        filter: blur(6px);
         transform: translateY(14px);
       }
 
       to {
         opacity: 1;
-        filter: blur(0);
         transform: translateY(0);
       }
     }
@@ -3452,13 +3360,11 @@
     @keyframes heroBlurUpScale {
       from {
         opacity: 0;
-        filter: blur(4px);
         transform: translateY(14px) scale(0.97);
       }
 
       to {
         opacity: 1;
-        filter: blur(0);
         transform: translateY(0) scale(1);
       }
     }
@@ -3466,13 +3372,11 @@
     @keyframes avatarPopIn {
       from {
         opacity: 0;
-        filter: blur(4px);
         transform: scale(0.78) translateX(-6px);
       }
 
       to {
         opacity: 1;
-        filter: blur(0);
         transform: scale(1) translateX(0);
       }
     }
@@ -3489,7 +3393,7 @@
       }
     }
 
-    /* Header entrance physics (animates inner pill & items to preserve sticky & backdrop-filter) */
+    /* Header entrance physics (100% GPU-composited transform + opacity) */
     .header-inner {
       animation: headerBarIn 0.62s var(--ease-video) both;
     }
@@ -3513,29 +3417,25 @@
 
     /* Hero media + typography + actions + social stack */
     .hero-media-panel {
-      animation: heroMediaPanelIn 0.74s var(--ease-video) 40ms both;
+      animation: heroMediaPanelIn 0.74s var(--ease-video) both;
     }
 
     .hero-media-panel .hero-bg,
     .hero-media-panel .hero-bg-fallback {
-      animation: heroMediaScale 1.15s var(--ease-video) 40ms both;
-      will-change: transform;
+      animation: heroMediaScale 1.15s var(--ease-video) both;
     }
 
     .hero-title .word-reveal {
       display: inline-block;
       animation: wordBlurReveal 0.68s var(--ease-video) calc(60ms + var(--wi, 0) * 65ms) both;
-      will-change: transform, opacity, filter;
     }
 
     .hero-subtitle {
       animation: heroBlurUp 0.68s var(--ease-video) 290ms both;
-      will-change: transform, opacity, filter;
     }
 
     .hero-actions {
       animation: heroBlurUpScale 0.66s var(--ease-video) 400ms both;
-      will-change: transform, opacity, filter;
     }
 
     .hero-cta-primary .arrow-circle {
@@ -3548,17 +3448,14 @@
 
     .hero-avatar-item {
       animation: avatarPopIn 0.56s var(--ease-video) calc(455ms + var(--ai, 0) * 45ms) both;
-      will-change: transform, opacity, filter;
     }
 
     .hero-avatar-plus {
       animation: avatarPopIn 0.56s var(--ease-video) 590ms both;
-      will-change: transform, opacity, filter;
     }
 
     .hero-social-text {
       animation: heroBlurUp 0.64s var(--ease-video) 555ms both;
-      will-change: transform, opacity, filter;
     }
 
     /* Factoid card physics & staggered metric columns */
@@ -3583,17 +3480,14 @@
 
     html.motion-ready .hero-factoid-card.is-visible .factoid-word {
       animation: wordBlurReveal 0.64s var(--ease-video) calc(var(--factoid-delay, 0ms) + 70ms + var(--wi, 0) * 70ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .hero-factoid-card.is-visible .hero-factoid-head p {
       animation: heroBlurUp 0.64s var(--ease-video) calc(var(--factoid-delay, 0ms) + 170ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .hero-factoid-card.is-visible .hero-metric-item {
       animation: heroBlurUp 0.66s var(--ease-video) calc(var(--factoid-delay, 0ms) + 170ms + var(--mi, 0) * 85ms) both;
-      will-change: transform, opacity, filter;
     }
 
     /* Interactive Card Micro-Transitions */
@@ -3642,17 +3536,14 @@
 
     html.motion-ready .projects-head-centered.is-visible .eyebrow {
       animation: heroBlurUp 0.56s var(--ease-video) 0ms both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .projects-head-centered.is-visible .proj-word {
       animation: wordBlurReveal 0.68s var(--ease-video) calc(50ms + var(--wi, 0) * 70ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .filter-bar.is-visible .filter-btn {
       animation: heroBlurUpScale 0.54s var(--ease-video) calc(120ms + var(--fi, 0) * 45ms) both;
-      will-change: transform, opacity, filter;
     }
 
     .filter-btn {
@@ -3675,16 +3566,6 @@
       to {
         opacity: 1;
         transform: translateY(0) scale(1);
-      }
-    }
-
-    @keyframes projectMediaSettle {
-      from {
-        transform: scale(1.06);
-      }
-
-      to {
-        transform: scale(1);
       }
     }
 
@@ -3720,30 +3601,25 @@
 
     html.motion-ready #projectsGrid .project-card.is-visible .ba-toggle {
       animation: heroBlurUpScale 0.52s var(--ease-video) calc(var(--card-delay, 0ms) + 140ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready #projectsGrid .project-card.is-visible .project-head-info {
       animation: heroBlurUp 0.58s var(--ease-video) calc(var(--card-delay, 0ms) + 95ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready #projectsGrid .project-card.is-visible .project-spec-item {
       animation: heroBlurUp 0.56s var(--ease-video) calc(var(--card-delay, 0ms) + 135ms + var(--si, 0) * 45ms) both;
-      will-change: transform, opacity, filter;
     }
 
     /* Filter Re-render & Modal Transitions */
     @keyframes cardPopIn {
       from {
         opacity: 0;
-        filter: blur(4px);
         transform: translateY(20px) scale(0.98);
       }
 
       to {
         opacity: 1;
-        filter: blur(0);
         transform: translateY(0) scale(1);
       }
     }
@@ -3765,17 +3641,14 @@
 
     html.motion-ready .process-head-centered.is-visible .eyebrow {
       animation: heroBlurUp 0.56s var(--ease-video) 0ms both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .process-head-centered.is-visible .proc-word {
       animation: wordBlurReveal 0.68s var(--ease-video) calc(50ms + var(--wi, 0) * 62ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .process-head-centered.is-visible .section-subtitle {
       animation: heroBlurUp 0.64s var(--ease-video) 260ms both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .process-media-card:not(.is-visible) {
@@ -3840,17 +3713,14 @@
 
     html.motion-ready .process-step-card.is-visible .process-step-num {
       animation: heroBlurUpScale 0.58s var(--ease-video) calc(var(--pi, 0) * 75ms + 65ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .process-step-card.is-visible .process-step-title {
       animation: heroBlurUp 0.56s var(--ease-video) calc(var(--pi, 0) * 75ms + 95ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .process-step-card.is-visible .process-step-desc {
       animation: heroBlurUp 0.56s var(--ease-video) calc(var(--pi, 0) * 75ms + 135ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .process-excluded-card:not(.is-visible) {
@@ -3872,12 +3742,10 @@
 
     html.motion-ready .process-excluded-card.is-visible h3 {
       animation: heroBlurUp 0.58s var(--ease-video) calc(var(--excl-delay, 0ms) + 70ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .process-excluded-card.is-visible .excluded-list li {
       animation: heroBlurUp 0.52s var(--ease-video) calc(var(--excl-delay, 0ms) + 120ms + var(--ei, 0) * 50ms) both;
-      will-change: transform, opacity, filter;
     }
 
     /* "Розрахуйте орієнтовний бюджет ремонту" Video-Physics Choreography */
@@ -3901,7 +3769,6 @@
     html.motion-ready .calc-wrapper:not(.is-visible) .quiz-step.active .quiz-option,
     html.motion-ready .calc-wrapper:not(.is-visible) .calc-nav {
       opacity: 0;
-      filter: blur(8px);
       transform: translateY(12px);
     }
 
@@ -3919,100 +3786,80 @@
 
     html.motion-ready .calc-wrapper.is-visible .calc-head-centered .eyebrow {
       animation: heroBlurUp 0.56s var(--ease-video) 60ms both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .calc-wrapper.is-visible .calc-word {
       animation: wordBlurReveal 0.68s var(--ease-video) calc(100ms + var(--wi, 0) * 65ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .calc-wrapper.is-visible .calc-meta-row .quiz-question {
       animation: heroBlurUp 0.58s var(--ease-video) 220ms both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .calc-wrapper.is-visible .calc-progress-wrap {
       animation: heroBlurUp 0.58s var(--ease-video) 250ms both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .calc-wrapper.is-visible .calc-bar-fill {
-      transform: scaleX(1);
-      transition: width 0.62s var(--ease-video),
-        transform 0.72s var(--ease-video) 260ms;
+      transition: transform 0.72s var(--ease-video) 260ms;
     }
 
     html.motion-ready .calc-wrapper.is-visible .calc-nav {
       animation: heroBlurUpScale 0.58s var(--ease-video) 390ms both;
-      will-change: transform, opacity, filter;
     }
 
     /* Step-switch choreography */
     .quiz-question.quiz-q-anim {
       animation: heroBlurUp 0.5s var(--ease-video) 0ms both !important;
-      will-change: transform, opacity, filter;
     }
 
     .btn-calc-back.calc-btn-enter {
       animation: heroBlurUpScale 0.44s var(--ease-video) 0ms both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .calc-wrapper.is-visible .quiz-step.active .quiz-option {
       animation: heroBlurUpScale 0.62s var(--ease-video) calc(var(--step-base, 0ms) + var(--ci, 0) * 70ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .calc-wrapper.is-visible .quiz-step.active .area-display {
       animation: heroBlurUp 0.56s var(--ease-video) var(--step-base, 0ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .calc-wrapper.is-visible .quiz-step.active .styled-range {
       animation: heroBlurUp 0.58s var(--ease-video) calc(var(--step-base, 0ms) + 70ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .calc-wrapper.is-visible .quiz-step.active .area-preset {
       animation: heroBlurUpScale 0.52s var(--ease-video) calc(var(--step-base, 0ms) + 120ms + var(--ci, 0) * 45ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .calc-wrapper.is-visible .quiz-step.active .quiz-check {
       animation: heroBlurUpScale 0.58s var(--ease-video) calc(var(--step-base, 0ms) + var(--ci, 0) * 60ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .calc-wrapper.is-visible .quiz-step.active .calc-select-grid>div {
       animation: heroBlurUp 0.58s var(--ease-video) calc(var(--step-base, 0ms) + var(--ci, 0) * 75ms) both;
-      will-change: transform, opacity, filter;
     }
 
     /* Result screen choreography */
     html.motion-ready .calc-result.active .result-eyebrow {
       animation: heroBlurUp 0.54s var(--ease-video) 0ms both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .calc-result.active .result-range {
       animation: heroBlurUp 0.66s var(--ease-video) 65ms both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .calc-result.active .result-summary {
       animation: heroBlurUp 0.58s var(--ease-video) 140ms both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .calc-result.active .result-breakdown>div {
       animation: heroBlurUp 0.58s var(--ease-video) calc(195ms + var(--ri, 0) * 75ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .calc-result.active .result-reset-btn {
       animation: heroBlurUpScale 0.58s var(--ease-video) 360ms both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .calc-result.active .result-form {
@@ -4021,7 +3868,6 @@
 
     html.motion-ready .calc-result.active .result-form>* {
       animation: heroBlurUp 0.56s var(--ease-video) calc(190ms + var(--fi, 0) * 55ms) both;
-      will-change: transform, opacity, filter;
     }
 
     /* "Гарантії та прозорий договір" Video-Physics Choreography */
@@ -4037,17 +3883,14 @@
 
     html.motion-ready .guarantees-head-centered.is-visible .eyebrow {
       animation: heroBlurUp 0.56s var(--ease-video) 0ms both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .guarantees-head-centered.is-visible .guar-word {
       animation: wordBlurReveal 0.68s var(--ease-video) calc(50ms + var(--wi, 0) * 65ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .guarantees-head-centered.is-visible .section-subtitle {
       animation: heroBlurUp 0.64s var(--ease-video) 230ms both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .guarantee-card:not(.is-visible) {
@@ -4081,17 +3924,14 @@
 
     html.motion-ready .guarantee-card.is-visible .g-num {
       animation: heroBlurUpScale 0.58s var(--ease-video) calc(var(--gi, 0) * 80ms + 70ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .guarantee-card.is-visible h3 {
       animation: heroBlurUp 0.56s var(--ease-video) calc(var(--gi, 0) * 80ms + 110ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .guarantee-card.is-visible p {
       animation: heroBlurUp 0.56s var(--ease-video) calc(var(--gi, 0) * 80ms + 150ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .docs-banner:not(.is-visible) .docs-banner-text h3,
@@ -4108,12 +3948,10 @@
     html.motion-ready .docs-banner.is-visible .docs-banner-text h3,
     html.motion-ready .docs-banner.is-visible .docs-banner-text h4 {
       animation: heroBlurUp 0.6s var(--ease-video) 0ms both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .docs-banner.is-visible .docs-banner-text p {
       animation: heroBlurUp 0.58s var(--ease-video) 85ms both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .docs-banner.is-visible .docs-actions .btn {
@@ -4145,17 +3983,14 @@
 
     html.motion-ready .team-head-centered.is-visible .eyebrow {
       animation: heroBlurUp 0.56s var(--ease-video) 0ms both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .team-head-centered.is-visible .team-word {
       animation: wordBlurReveal 0.68s var(--ease-video) calc(50ms + var(--wi, 0) * 65ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .team-head-centered.is-visible .section-subtitle {
       animation: heroBlurUp 0.64s var(--ease-video) 250ms both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .team-card:not(.is-visible) {
@@ -4200,17 +4035,14 @@
 
     html.motion-ready .team-card.is-visible .team-name {
       animation: heroBlurUp 0.58s var(--ease-video) calc(var(--ti, 0) * 85ms + 90ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .team-card.is-visible .team-role {
       animation: heroBlurUp 0.56s var(--ease-video) calc(var(--ti, 0) * 85ms + 135ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .team-card.is-visible .team-bio {
       animation: heroBlurUp 0.58s var(--ease-video) calc(var(--ti, 0) * 85ms + 180ms) both;
-      will-change: transform, opacity, filter;
     }
 
     /* "Відгуки власників квартир" Video-Physics Choreography */
@@ -4225,12 +4057,10 @@
 
     html.motion-ready .reviews-head-centered.is-visible .eyebrow {
       animation: heroBlurUp 0.56s var(--ease-video) 0ms both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .reviews-head-centered.is-visible .rev-word {
       animation: wordBlurReveal 0.68s var(--ease-video) calc(50ms + var(--wi, 0) * 70ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .review-bento-card:not(.is-visible) {
@@ -4274,19 +4104,16 @@
 
     html.motion-ready .review-bento-card.is-visible .review-person-name {
       animation: heroBlurUp 0.58s var(--ease-video) calc(var(--rv-delay, 0ms) + 95ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .review-bento-card.is-visible .review-bento-text {
       animation: heroBlurUp 0.64s var(--ease-video) calc(var(--rv-delay, 0ms) + 150ms) both;
-      will-change: transform, opacity, filter;
     }
 
     /* FAQ Video-Physics Reveal & Stagger (00:13 - 00:15 in video) */
     html.motion-ready .faq-head-centered:not(.is-visible) .eyebrow,
     html.motion-ready .faq-head-centered:not(.is-visible) .faq-word {
       opacity: 0;
-      filter: blur(10px);
       transform: translateY(12px);
     }
 
@@ -4296,35 +4123,29 @@
 
     html.motion-ready .faq-head-centered.is-visible .eyebrow {
       animation: heroBlurUp 0.56s var(--ease-video) 0ms both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .faq-head-centered.is-visible .faq-word {
       animation: wordBlurReveal 0.68s var(--ease-video) calc(70ms + var(--wi, 0) * 65ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .faq-sidebar:not(.is-visible) .faq-cta-block>* {
       opacity: 0;
-      filter: blur(8px);
       transform: translateY(14px);
     }
 
     html.motion-ready .faq-sidebar.is-visible .faq-cta-block h3,
     html.motion-ready .faq-sidebar.is-visible .faq-cta-block p {
       animation: heroBlurUp 0.64s var(--ease-video) calc(90ms + var(--fi, 0) * 75ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .faq-sidebar.is-visible .faq-cta-block .btn {
       animation: heroBlurUpScale 0.62s var(--ease-video) calc(90ms + var(--fi, 0) * 75ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .faq-item:not(.is-visible) {
       opacity: 0;
       transform: translateY(22px) scale(0.988);
-      filter: blur(6px);
     }
 
     html.motion-ready .faq-item:not(.is-visible) .faq-q-text,
@@ -4335,17 +4156,14 @@
     html.motion-ready .faq-item.open:not(.is-visible) .faq-body-inner {
       opacity: 0;
       transform: translateY(8px);
-      filter: blur(4px);
     }
 
     html.motion-ready .faq-item.is-visible {
       opacity: 1;
       transform: translateY(0) scale(1);
-      filter: blur(0);
       transition:
         opacity 0.68s var(--ease-video) calc(var(--fqi, 0) * 75ms),
         transform 0.68s var(--ease-video) calc(var(--fqi, 0) * 75ms),
-        filter 0.68s var(--ease-video) calc(var(--fqi, 0) * 75ms),
         background-color 0.28s var(--ease-video) 0ms,
         box-shadow 0.34s var(--ease-video) 0ms;
     }
@@ -4356,26 +4174,22 @@
 
     html.motion-ready .faq-item.is-visible .faq-q-text {
       animation: heroBlurUp 0.58s var(--ease-video) calc(var(--fqi, 0) * 75ms + 75ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .faq-item.is-visible .faq-icon {
       animation: heroBlurUpScale 0.52s var(--ease-video) calc(var(--fqi, 0) * 75ms + 115ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .faq-item.is-visible.open .faq-body-inner {
       transition:
         opacity 0.5s var(--ease-video) var(--faq-open-delay, 160ms),
-        transform 0.52s var(--ease-video) var(--faq-open-delay, 140ms),
-        filter 0.5s var(--ease-video) var(--faq-open-delay, 160ms);
+        transform 0.52s var(--ease-video) var(--faq-open-delay, 140ms);
     }
 
     /* Contacts & Footer Video-Physics Reveal & Stagger (00:21 - 00:24 in video) */
     html.motion-ready .cta-blue-card:not(.is-visible) {
       opacity: 0;
       transform: translateY(26px) scale(0.988);
-      filter: blur(6px);
     }
 
     html.motion-ready .cta-blue-card:not(.is-visible) .eyebrow,
@@ -4385,7 +4199,6 @@
     html.motion-ready .cta-blue-card:not(.is-visible) .cta-messengers-label,
     html.motion-ready .cta-blue-card:not(.is-visible) .messenger-pill {
       opacity: 0;
-      filter: blur(8px);
       transform: translateY(12px);
     }
 
@@ -4396,130 +4209,106 @@
     html.motion-ready .cta-blue-card.is-visible {
       opacity: 1;
       transform: translateY(0) scale(1);
-      filter: blur(0);
       transition:
         opacity 0.78s var(--ease-video) 0ms,
-        transform 0.78s var(--ease-video) 0ms,
-        filter 0.78s var(--ease-video) 0ms;
+        transform 0.78s var(--ease-video) 0ms;
     }
 
     html.motion-ready .cta-blue-card.is-visible .eyebrow {
       animation: heroBlurUp 0.54s var(--ease-video) 80ms both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .cta-blue-card.is-visible .contact-word {
       animation: wordBlurReveal 0.68s var(--ease-video) calc(110ms + var(--wi, 0) * 65ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .cta-blue-card.is-visible p {
       animation: heroBlurUp 0.62s var(--ease-video) 240ms both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .cta-blue-card.is-visible .cta-form .input-light {
       animation: heroBlurUp 0.56s var(--ease-video) calc(295ms + var(--cfi, 0) * 65ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .cta-blue-card.is-visible .cta-form .hero-cta-primary {
       animation: heroBlurUpScale 0.6s var(--ease-video) calc(295ms + var(--cfi, 2) * 65ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .cta-blue-card.is-visible .cta-messengers-label {
       animation: heroBlurUp 0.54s var(--ease-video) 470ms both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .cta-blue-card.is-visible .messenger-pill {
       animation: heroBlurUpScale 0.54s var(--ease-video) calc(515ms + var(--mpi, 0) * 65ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .contacts-info-card:not(.is-visible) {
       opacity: 0;
       transform: translateY(26px) scale(0.988);
-      filter: blur(6px);
     }
 
     html.motion-ready .contacts-info-card:not(.is-visible) .contacts-info-title,
     html.motion-ready .contacts-info-card:not(.is-visible) .info-row-item {
       opacity: 0;
-      filter: blur(8px);
       transform: translateY(12px);
     }
 
     html.motion-ready .contacts-info-card:not(.is-visible) .map-frame {
       opacity: 0;
-      filter: blur(6px);
       transform: translateY(16px) scale(0.97);
     }
 
     html.motion-ready .contacts-info-card.is-visible {
       opacity: 1;
       transform: translateY(0) scale(1);
-      filter: blur(0);
       transition:
         opacity 0.78s var(--ease-video) var(--ci-delay, 0ms),
         transform 0.78s var(--ease-video) var(--ci-delay, 0ms),
-        filter 0.78s var(--ease-video) var(--ci-delay, 0ms),
         box-shadow 0.34s var(--ease-video) 0ms;
     }
 
     html.motion-ready .contacts-info-card.is-visible .contacts-info-title {
       animation: heroBlurUp 0.6s var(--ease-video) calc(var(--ci-delay, 0ms) + 95ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .contacts-info-card.is-visible .info-row-item {
       animation: heroBlurUp 0.56s var(--ease-video) calc(var(--ci-delay, 0ms) + 150ms + var(--iri, 0) * 65ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .contacts-info-card.is-visible .map-frame {
       animation: heroBlurUpScale 0.76s var(--ease-video) calc(var(--ci-delay, 0ms) + 330ms) both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .footer-card:not(.is-visible) {
       opacity: 0;
       transform: translateY(24px) scale(0.99);
-      filter: blur(6px);
     }
 
     html.motion-ready .footer-card:not(.is-visible) .footer-brand,
     html.motion-ready .footer-card:not(.is-visible) .footer-follow-title,
     html.motion-ready .footer-card:not(.is-visible) .footer-social-btn {
       opacity: 0;
-      filter: blur(8px);
       transform: translateY(12px);
     }
 
     html.motion-ready .footer-card.is-visible {
       opacity: 1;
       transform: translateY(0) scale(1);
-      filter: blur(0);
       transition:
         opacity 0.76s var(--ease-video) 0ms,
-        transform 0.76s var(--ease-video) 0ms,
-        filter 0.76s var(--ease-video) 0ms;
+        transform 0.76s var(--ease-video) 0ms;
     }
 
     html.motion-ready .footer-card.is-visible .footer-brand {
       animation: heroBlurUp 0.6s var(--ease-video) 120ms both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .footer-card.is-visible .footer-follow-title {
       animation: heroBlurUp 0.56s var(--ease-video) 185ms both;
-      will-change: transform, opacity, filter;
     }
 
     html.motion-ready .footer-card.is-visible .footer-social-btn {
       animation: heroBlurUpScale 0.54s var(--ease-video) calc(235ms + var(--fsi, 0) * 55ms) both;
-      will-change: transform, opacity, filter;
     }
 
     @keyframes modalBackdropIn {
@@ -4790,18 +4579,16 @@
           <div class="hero-media-panel">
             <div class="hero-media-stage">
               <img class="hero-bg-fallback"
-                src="https://res.cloudinary.com/perry766/image/upload/f_webp,q_80,w_1280,c_limit/v1797084853/1_1.jpg"
-                srcset="https://res.cloudinary.com/perry766/image/upload/f_webp,q_80,w_640,c_limit/v1797084853/1_1.jpg 640w, https://res.cloudinary.com/perry766/image/upload/f_webp,q_80,w_1280,c_limit/v1797084853/1_1.jpg 1280w"
-                sizes="(max-width: 1040px) calc(100vw - 48px), 624px" width="1280" height="714" fetchpriority="high"
-                decoding="async" alt="Сучасний інтер’єр квартири у Львові після ремонту КОНТУР"
-                referrerPolicy="no-referrer" />
-              <video class="hero-bg" id="heroBgVideo" autoplay muted loop playsinline preload="metadata"
-                poster="https://res.cloudinary.com/perry766/image/upload/f_webp,q_80,w_1280,c_limit/v1797084853/1_1.jpg"
-                aria-hidden="true">
-                <source src="https://res.cloudinary.com/perry766/video/upload/v1797256208/compressed_process.webm"
+                src="https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_720,c_limit/v1797084853/1_1.jpg"
+                srcset="https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_480,c_limit/v1797084853/1_1.jpg 480w, https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_720,c_limit/v1797084853/1_1.jpg 720w, https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_960,c_limit/v1797084853/1_1.jpg 960w, https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_1280,c_limit/v1797084853/1_1.jpg 1280w"
+                sizes="(max-width: 1040px) calc(100vw - 48px), (max-width: 1320px) 520px, 624px" width="1280"
+                height="714" fetchpriority="high" decoding="sync"
+                alt="Сучасний інтер’єр квартири у Львові після ремонту КОНТУР" referrerPolicy="no-referrer" />
+              <video class="hero-bg" id="heroBgVideo" autoplay muted loop playsinline preload="none" aria-hidden="true">
+                <source data-src="https://res.cloudinary.com/perry766/video/upload/v1797256208/compressed_process.webm"
                   type="video/webm" />
                 <source
-                  src="https://res.cloudinary.com/perry766/video/upload/f_mp4,vc_h264,ac_none/v1797256208/compressed_process.webm"
+                  data-src="https://res.cloudinary.com/perry766/video/upload/f_mp4,vc_h264,ac_none/v1797256208/compressed_process.webm"
                   type="video/mp4" />
               </video>
               <div class="hero-scrim"></div>
@@ -4854,19 +4641,19 @@
               <span class="hero-avatar-stack">
                 <span class="hero-avatar-item" style="--ai:0">
                   <img
-                    src="https://res.cloudinary.com/perry766/image/upload/f_webp,q_80,w_128,h_128,c_fill,g_face/v1797085160/avatar1.jpg"
+                    src="https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_96,h_96,c_fill,g_face/v1797085160/avatar1.jpg"
                     alt="Бригадир Тарас Ковальчук" width="48" height="48" decoding="async"
                     referrerPolicy="no-referrer" />
                 </span>
                 <span class="hero-avatar-item" style="--ai:1">
                   <img
-                    src="https://res.cloudinary.com/perry766/image/upload/f_webp,q_80,w_128,h_128,c_fill,g_face/v1797085169/avatar2.jpg"
+                    src="https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_96,h_96,c_fill,g_face/v1797085169/avatar2.jpg"
                     alt="Головний інженер Ігор Мельник" width="48" height="48" decoding="async"
                     referrerPolicy="no-referrer" />
                 </span>
                 <span class="hero-avatar-item" style="--ai:2">
                   <img
-                    src="https://res.cloudinary.com/perry766/image/upload/f_webp,q_80,w_128,h_128,c_fill,g_face/v1797085182/avatar3.jpg"
+                    src="https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_96,h_96,c_fill,g_face/v1797085182/avatar3.jpg"
                     alt="Менеджерка проєктів Олена Савченко" width="48" height="48" decoding="async"
                     referrerPolicy="no-referrer" />
                 </span>
@@ -4919,12 +4706,17 @@
               style="--wi:1">проєкти</span></h2>
         </div>
 
-        <div class="filter-bar" role="tablist" aria-label="Фільтр проєктів">
-          <button class="filter-btn active" data-filter="all" style="--fi:0">Усі проєкти</button>
-          <button class="filter-btn" data-filter="newbuild" style="--fi:1">Новобудова</button>
-          <button class="filter-btn" data-filter="oldfund" style="--fi:2">Старий фонд</button>
-          <button class="filter-btn" data-filter="capital" style="--fi:3">Капітальний</button>
-          <button class="filter-btn" data-filter="designer" style="--fi:4">Дизайнерський</button>
+        <div class="filter-bar" role="group" aria-label="Фільтр проєктів">
+          <button type="button" class="filter-btn active" aria-pressed="true" data-filter="all" style="--fi:0">Усі
+            проєкти</button>
+          <button type="button" class="filter-btn" aria-pressed="false" data-filter="newbuild"
+            style="--fi:1">Новобудова</button>
+          <button type="button" class="filter-btn" aria-pressed="false" data-filter="oldfund" style="--fi:2">Старий
+            фонд</button>
+          <button type="button" class="filter-btn" aria-pressed="false" data-filter="capital"
+            style="--fi:3">Капітальний</button>
+          <button type="button" class="filter-btn" aria-pressed="false" data-filter="designer"
+            style="--fi:4">Дизайнерський</button>
         </div>
 
         <div class="projects-grid" id="projectsGrid">
@@ -4950,13 +4742,11 @@
           <!-- Left Column: Full-height Notched Media -->
           <div class="process-media-card">
             <div class="process-media-stage">
-              <img src="https://res.cloudinary.com/perry766/image/upload/f_webp,q_80,w_1280,c_limit/v1797084879/1_2.jpg"
-                srcset="https://res.cloudinary.com/perry766/image/upload/f_webp,q_80,w_640,c_limit/v1797084879/1_2.jpg 640w, https://res.cloudinary.com/perry766/image/upload/f_webp,q_80,w_1280,c_limit/v1797084879/1_2.jpg 1280w"
-                sizes="(max-width: 1040px) calc(100vw - 48px), 640px" width="1280" height="714" loading="lazy"
+              <img src="https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_720,c_limit/v1797084879/1_2.jpg"
+                srcset="https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_480,c_limit/v1797084879/1_2.jpg 480w, https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_720,c_limit/v1797084879/1_2.jpg 720w, https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_960,c_limit/v1797084879/1_2.jpg 960w"
+                sizes="(max-width: 1040px) calc(100vw - 48px), 640px" width="960" height="536" loading="lazy"
                 decoding="async" alt="Етапи ремонту квартири у Львові" referrerPolicy="no-referrer" />
-              <video id="processLazyVideo"
-                poster="https://res.cloudinary.com/perry766/image/upload/f_webp,q_80,w_960,c_limit/v1797084879/1_2.jpg"
-                preload="none" autoplay loop muted playsinline aria-hidden="true">
+              <video id="processLazyVideo" preload="none" autoplay loop muted playsinline aria-hidden="true">
                 <source data-src="https://res.cloudinary.com/perry766/video/upload/v1797256217/compressed_process2.webm"
                   type="video/webm" />
                 <source
@@ -5431,9 +5221,9 @@
           <article class="team-card" style="--ti:0">
             <div class="team-photo">
               <img
-                src="https://res.cloudinary.com/perry766/image/upload/f_webp,q_80,w_840,c_limit/v1797085160/avatar1.jpg"
-                srcset="https://res.cloudinary.com/perry766/image/upload/f_webp,q_80,w_480,c_limit/v1797085160/avatar1.jpg 480w, https://res.cloudinary.com/perry766/image/upload/f_webp,q_80,w_840,c_limit/v1797085160/avatar1.jpg 840w"
-                sizes="(max-width: 720px) calc(100vw - 48px), 440px" width="840" height="1260" loading="lazy"
+                src="https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_800,h_800,c_fill,g_face/v1797085160/avatar1.jpg"
+                srcset="https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_400,h_400,c_fill,g_face/v1797085160/avatar1.jpg 400w, https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_560,h_560,c_fill,g_face/v1797085160/avatar1.jpg 560w, https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_800,h_800,c_fill,g_face/v1797085160/avatar1.jpg 800w"
+                sizes="(max-width: 720px) calc(100vw - 48px), 432px" width="800" height="800" loading="lazy"
                 decoding="async" alt="Тарас Ковальчук — бригадир" referrerPolicy="no-referrer" />
             </div>
             <div class="team-body">
@@ -5448,9 +5238,9 @@
           <article class="team-card" style="--ti:1">
             <div class="team-photo">
               <img
-                src="https://res.cloudinary.com/perry766/image/upload/f_webp,q_80,w_840,c_limit/v1797085169/avatar2.jpg"
-                srcset="https://res.cloudinary.com/perry766/image/upload/f_webp,q_80,w_480,c_limit/v1797085169/avatar2.jpg 480w, https://res.cloudinary.com/perry766/image/upload/f_webp,q_80,w_840,c_limit/v1797085169/avatar2.jpg 840w"
-                sizes="(max-width: 720px) calc(100vw - 48px), 440px" width="840" height="1260" loading="lazy"
+                src="https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_800,h_800,c_fill,g_face/v1797085169/avatar2.jpg"
+                srcset="https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_400,h_400,c_fill,g_face/v1797085169/avatar2.jpg 400w, https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_560,h_560,c_fill,g_face/v1797085169/avatar2.jpg 560w, https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_800,h_800,c_fill,g_face/v1797085169/avatar2.jpg 800w"
+                sizes="(max-width: 720px) calc(100vw - 48px), 432px" width="800" height="800" loading="lazy"
                 decoding="async" alt="Ігор Мельник — головний інженер" referrerPolicy="no-referrer" />
             </div>
             <div class="team-body">
@@ -5464,9 +5254,9 @@
           <article class="team-card" style="--ti:2">
             <div class="team-photo">
               <img
-                src="https://res.cloudinary.com/perry766/image/upload/f_webp,q_80,w_840,c_limit/v1797085182/avatar3.jpg"
-                srcset="https://res.cloudinary.com/perry766/image/upload/f_webp,q_80,w_480,c_limit/v1797085182/avatar3.jpg 480w, https://res.cloudinary.com/perry766/image/upload/f_webp,q_80,w_840,c_limit/v1797085182/avatar3.jpg 840w"
-                sizes="(max-width: 720px) calc(100vw - 48px), 440px" width="840" height="1254" loading="lazy"
+                src="https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_800,h_800,c_fill,g_face/v1797085182/avatar3.jpg"
+                srcset="https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_400,h_400,c_fill,g_face/v1797085182/avatar3.jpg 400w, https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_560,h_560,c_fill,g_face/v1797085182/avatar3.jpg 560w, https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_800,h_800,c_fill,g_face/v1797085182/avatar3.jpg 800w"
+                sizes="(max-width: 720px) calc(100vw - 48px), 432px" width="800" height="800" loading="lazy"
                 decoding="async" alt="Олена Савченко — менеджерка проєктів" referrerPolicy="no-referrer" />
             </div>
             <div class="team-body">
@@ -5495,9 +5285,9 @@
           <article class="review-bento-card review-bento-card--wide">
             <div class="review-bento-photo">
               <img
-                src="https://res.cloudinary.com/perry766/image/upload/f_webp,q_80,w_1200,c_limit/v1797085231/rev1.jpg"
-                srcset="https://res.cloudinary.com/perry766/image/upload/f_webp,q_80,w_640,c_limit/v1797085231/rev1.jpg 640w, https://res.cloudinary.com/perry766/image/upload/f_webp,q_80,w_1200,c_limit/v1797085231/rev1.jpg 1200w"
-                sizes="(max-width: 1040px) calc(100vw - 48px), 860px" width="1200" height="675" loading="lazy"
+                src="https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_860,h_480,c_fill,g_auto/v1797085231/rev1.jpg"
+                srcset="https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_480,h_300,c_fill,g_auto/v1797085231/rev1.jpg 480w, https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_860,h_480,c_fill,g_auto/v1797085231/rev1.jpg 860w"
+                sizes="(max-width: 1040px) calc(100vw - 48px), 844px" width="860" height="480" loading="lazy"
                 decoding="async" alt="Квартира в ЖК Avalon Up після ремонту" referrerPolicy="no-referrer" />
             </div>
             <h3 class="review-person-name">Максим і Софія Д.</h3>
@@ -5511,9 +5301,10 @@
           <!-- Row 1 Right: Narrow Card -->
           <article class="review-bento-card review-bento-card--narrow review-bento-card--blue">
             <div class="review-bento-photo">
-              <img src="https://res.cloudinary.com/perry766/image/upload/f_webp,q_80,w_800,c_limit/v1797085386/rev3.png"
-                srcset="https://res.cloudinary.com/perry766/image/upload/f_webp,q_80,w_480,c_limit/v1797085386/rev3.png 480w, https://res.cloudinary.com/perry766/image/upload/f_webp,q_80,w_800,c_limit/v1797085386/rev3.png 800w"
-                sizes="(max-width: 1040px) calc(100vw - 48px), 420px" width="800" height="533" loading="lazy"
+              <img
+                src="https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_640,h_440,c_fill,g_auto/v1797085386/rev3.png"
+                srcset="https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_440,h_300,c_fill,g_auto/v1797085386/rev3.png 440w, https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_640,h_440,c_fill,g_auto/v1797085386/rev3.png 640w"
+                sizes="(max-width: 1040px) calc(100vw - 48px), 400px" width="640" height="440" loading="lazy"
                 decoding="async" alt="Санвузол після ремонту ЖК Місто Трав" referrerPolicy="no-referrer" />
             </div>
             <h3 class="review-person-name">Вікторія Бойко</h3>
@@ -5526,9 +5317,10 @@
           <!-- Row 2 Left: Narrow Card -->
           <article class="review-bento-card review-bento-card--narrow review-bento-card--dark">
             <div class="review-bento-photo">
-              <img src="https://res.cloudinary.com/perry766/image/upload/f_webp,q_80,w_640,c_limit/v1797085402/rev4.png"
-                srcset="https://res.cloudinary.com/perry766/image/upload/f_webp,q_80,w_480,c_limit/v1797085402/rev4.png 480w, https://res.cloudinary.com/perry766/image/upload/f_webp,q_80,w_640,c_limit/v1797085402/rev4.png 640w"
-                sizes="(max-width: 1040px) calc(100vw - 48px), 420px" width="640" height="1138" loading="lazy"
+              <img
+                src="https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_640,h_440,c_fill,g_auto/v1797085402/rev4.png"
+                srcset="https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_440,h_300,c_fill,g_auto/v1797085402/rev4.png 440w, https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_640,h_440,c_fill,g_auto/v1797085402/rev4.png 640w"
+                sizes="(max-width: 1040px) calc(100vw - 48px), 400px" width="640" height="440" loading="lazy"
                 decoding="async" alt="Спальня після ремонту у ЖК Щасливий" referrerPolicy="no-referrer" />
             </div>
             <h3 class="review-person-name">Роман Задорожний</h3>
@@ -5541,9 +5333,10 @@
           <!-- Row 2 Right: Wide Card -->
           <article class="review-bento-card review-bento-card--wide">
             <div class="review-bento-photo">
-              <img src="https://res.cloudinary.com/perry766/image/upload/f_webp,q_80,w_800,c_limit/v1797085377/rev2.png"
-                srcset="https://res.cloudinary.com/perry766/image/upload/f_webp,q_80,w_480,c_limit/v1797085377/rev2.png 480w, https://res.cloudinary.com/perry766/image/upload/f_webp,q_80,w_800,c_limit/v1797085377/rev2.png 800w"
-                sizes="(max-width: 1040px) calc(100vw - 48px), 860px" width="800" height="706" loading="lazy"
+              <img
+                src="https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_860,h_480,c_fill,g_auto/v1797085377/rev2.png"
+                srcset="https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_480,h_300,c_fill,g_auto/v1797085377/rev2.png 480w, https://res.cloudinary.com/perry766/image/upload/f_webp,q_75,w_860,h_480,c_fill,g_auto/v1797085377/rev2.png 860w"
+                sizes="(max-width: 1040px) calc(100vw - 48px), 844px" width="860" height="480" loading="lazy"
                 decoding="async" alt="Інтер'єр у старому фонді вул. Коновальця" referrerPolicy="no-referrer" />
             </div>
             <h3 class="review-person-name">Андрій Гнатів</h3>
@@ -5919,127 +5712,122 @@
     });
 
     // ---------- 1. PROJECTS DATA & RENDER ----------
-    const cldWebp = (url, width) => url.replace("/image/upload/", `/image/upload/f_webp,q_80,w_${width},c_limit/`);
+    const cldWebp = (url, width) => url.replace("/image/upload/", `/image/upload/f_webp,q_75,w_${width},c_limit/`);
+
+    const makeProj = (id, title, district, categories, tagLabel, area, term, budget, afterBase, beforeBase, desc) => ({
+      id,
+      title,
+      district,
+      categories,
+      tagLabel,
+      area,
+      term,
+      budget,
+      afterSm: cldWebp(afterBase, 480),
+      afterMid: cldWebp(afterBase, 720),
+      afterLg: cldWebp(afterBase, 960),
+      afterImg: cldWebp(afterBase, 1280),
+      beforeSm: cldWebp(beforeBase, 480),
+      beforeMid: cldWebp(beforeBase, 720),
+      beforeLg: cldWebp(beforeBase, 960),
+      beforeImg: cldWebp(beforeBase, 1280),
+      desc
+    });
 
     const projectsData = [
-      {
-        id: 1,
-        title: "ЖК Avalon Up · 2-кімнатна",
-        district: "Сихівський р-н",
-        categories: ["newbuild", "capital"],
-        tagLabel: "Новобудова · Капітальний",
-        area: "64 м²",
-        term: "3.5 міс.",
-        budget: "$23 800",
-        afterImg: cldWebp("https://res.cloudinary.com/perry766/image/upload/v1797084853/1_1.jpg", 1280),
-        afterThumb: cldWebp("https://res.cloudinary.com/perry766/image/upload/v1797084853/1_1.jpg", 640),
-        beforeImg: cldWebp("https://res.cloudinary.com/perry766/image/upload/v1797084879/1_2.jpg", 1280),
-        beforeThumb: cldWebp("https://res.cloudinary.com/perry766/image/upload/v1797084879/1_2.jpg", 640),
-        desc: "Виконано повний цикл робіт від 0-го циклу: перепланування кухні-студії, заміна стяжки під теплу підлогу, колекторна сантехніка, великоформатний керамограніт, двері прихованого монтажу та фарбування Tikkurila."
-      },
-      {
-        id: 2,
-        title: "Австрійський будинок · вул. Коновальця",
-        district: "Франківський р-н",
-        categories: ["oldfund", "designer"],
-        tagLabel: "Старий фонд · Дизайнерський",
-        area: "88 м²",
-        term: "5 міс.",
-        budget: "$39 400",
-        afterImg: cldWebp("https://res.cloudinary.com/perry766/image/upload/v1797084927/2_1.jpg", 1280),
-        afterThumb: cldWebp("https://res.cloudinary.com/perry766/image/upload/v1797084927/2_1.jpg", 640),
-        beforeImg: cldWebp("https://res.cloudinary.com/perry766/image/upload/v1797084939/2_2.jpg", 1280),
-        beforeThumb: cldWebp("https://res.cloudinary.com/perry766/image/upload/v1797084939/2_2.jpg", 640),
-        desc: "Складна реставрація та капітальне оновлення квартири зі стелями 3.6 м: укріплення перекриттів, заміна всіх інженерних стояків, відновлення автентичної ліпнини та укладання паркетної дошки ялинкою."
-      },
-      {
-        id: 3,
-        title: "ЖК Щасливий · вул. Бігова",
-        district: "Личаківський р-н",
-        categories: ["newbuild", "capital"],
-        tagLabel: "Новобудова · Капітальний",
-        area: "52 м²",
-        term: "3 міс.",
-        budget: "$18 900",
-        afterImg: cldWebp("https://res.cloudinary.com/perry766/image/upload/v1797084984/3_1.jpg", 1280),
-        afterThumb: cldWebp("https://res.cloudinary.com/perry766/image/upload/v1797084984/3_1.jpg", 640),
-        beforeImg: cldWebp("https://res.cloudinary.com/perry766/image/upload/v1797084994/3_2.jpg", 1280),
-        beforeThumb: cldWebp("https://res.cloudinary.com/perry766/image/upload/v1797084994/3_2.jpg", 640),
-        desc: "Раціональний сучасний інтер’єр для молодої сім’ї. Зведення звукоізоляційних перегородок, інсталяція у санвузлі, приховані карнизи з LED-підсвіткою та зносостійке покриття підлоги."
-      },
-      {
-        id: 4,
-        title: "Польський люкс · пр. Шевченка",
-        district: "Галицький р-н (Центр)",
-        categories: ["oldfund", "designer"],
-        tagLabel: "Старий фонд · Дизайнерський",
-        area: "76 м²",
-        term: "4.5 міс.",
-        budget: "$34 200",
-        afterImg: cldWebp("https://res.cloudinary.com/perry766/image/upload/v1797085022/4_1.jpg", 1280),
-        afterThumb: cldWebp("https://res.cloudinary.com/perry766/image/upload/v1797085022/4_1.jpg", 640),
-        beforeImg: cldWebp("https://res.cloudinary.com/perry766/image/upload/v1797085032/4_2.jpg", 1280),
-        beforeThumb: cldWebp("https://res.cloudinary.com/perry766/image/upload/v1797085032/4_2.jpg", 640),
-        desc: "Повний демонтаж старих нашарувань до цегли, суха збірна підлога Knauf, індивідуальне опалення та припливна вентиляція з рекуперацією, поєднана з мінімалістичним оздобленням."
-      },
-      {
-        id: 5,
-        title: "ЖК Місто Трав · 3-кімнатна",
-        district: "Франківський р-н",
-        categories: ["newbuild", "designer"],
-        tagLabel: "Новобудова · Дизайнерський",
-        area: "94 м²",
-        term: "4 міс.",
-        budget: "$38 500",
-        afterImg: cldWebp("https://res.cloudinary.com/perry766/image/upload/v1797085054/5_1.jpg", 1280),
-        afterThumb: cldWebp("https://res.cloudinary.com/perry766/image/upload/v1797085054/5_1.jpg", 640),
-        beforeImg: cldWebp("https://res.cloudinary.com/perry766/image/upload/v1797085063/5_2.jpg", 1280),
-        beforeThumb: cldWebp("https://res.cloudinary.com/perry766/image/upload/v1797085063/5_2.jpg", 640),
-        desc: "Робота за детальним дизайн-проєктом: магнітні трекові системи, тіньові плінтуси, два санвузли з душовими у будівельному виконанні (трапи Geberit) та бездоганне підготування стін під матову фарбу."
-      },
-      {
-        id: 6,
-        title: "ЖК Велика Британія · 1-кімнатна",
-        district: "Залізничний р-н",
-        categories: ["newbuild", "capital"],
-        tagLabel: "Новобудова · Капітальний",
-        area: "45 м²",
-        term: "2.5 міс.",
-        budget: "$15 600",
-        afterImg: cldWebp("https://res.cloudinary.com/perry766/image/upload/v1797085087/6_1.jpg", 1280),
-        afterThumb: cldWebp("https://res.cloudinary.com/perry766/image/upload/v1797085087/6_1.jpg", 640),
-        beforeImg: cldWebp("https://res.cloudinary.com/perry766/image/upload/v1797085099/6_2.jpg", 1280),
-        beforeThumb: cldWebp("https://res.cloudinary.com/perry766/image/upload/v1797085099/6_2.jpg", 640),
-        desc: "Оптимальний ремонт під ключ у стислі строки: зональне освітлення, тепла підлога на балконі та у ванній, шпалери під фарбування і швидка здача квартири під заселення."
-      }
+      makeProj(
+        1,
+        "ЖК Avalon Up · 2-кімнатна",
+        "Сихівський р-н",
+        ["newbuild", "capital"],
+        "Новобудова · Капітальний",
+        "64 м²",
+        "3.5 міс.",
+        "$23 800",
+        "https://res.cloudinary.com/perry766/image/upload/v1797084853/1_1.jpg",
+        "https://res.cloudinary.com/perry766/image/upload/v1797084879/1_2.jpg",
+        "Виконано повний цикл робіт від 0-го циклу: перепланування кухні-студії, заміна стяжки під теплу підлогу, колекторна сантехніка, великоформатний керамограніт, двері прихованого монтажу та фарбування Tikkurila."
+      ),
+      makeProj(
+        2,
+        "Австрійський будинок · вул. Коновальця",
+        "Франківський р-н",
+        ["oldfund", "designer"],
+        "Старий фонд · Дизайнерський",
+        "88 м²",
+        "5 міс.",
+        "$39 400",
+        "https://res.cloudinary.com/perry766/image/upload/v1797084927/2_1.jpg",
+        "https://res.cloudinary.com/perry766/image/upload/v1797084939/2_2.jpg",
+        "Складна реставрація та капітальне оновлення квартири зі стелями 3.6 м: укріплення перекриттів, заміна всіх інженерних стояків, відновлення автентичної ліпнини та укладання паркетної дошки ялинкою."
+      ),
+      makeProj(
+        3,
+        "ЖК Щасливий · вул. Бігова",
+        "Личаківський р-н",
+        ["newbuild", "capital"],
+        "Новобудова · Капітальний",
+        "52 м²",
+        "3 міс.",
+        "$18 900",
+        "https://res.cloudinary.com/perry766/image/upload/v1797084984/3_1.jpg",
+        "https://res.cloudinary.com/perry766/image/upload/v1797084994/3_2.jpg",
+        "Раціональний сучасний інтер’єр для молодої сім’ї. Зведення звукоізоляційних перегородок, інсталяція у санвузлі, приховані карнизи з LED-підсвіткою та зносостійке покриття підлоги."
+      ),
+      makeProj(
+        4,
+        "Польський люкс · пр. Шевченка",
+        "Галицький р-н (Центр)",
+        ["oldfund", "designer"],
+        "Старий фонд · Дизайнерський",
+        "76 м²",
+        "4.5 міс.",
+        "$34 200",
+        "https://res.cloudinary.com/perry766/image/upload/v1797085022/4_1.jpg",
+        "https://res.cloudinary.com/perry766/image/upload/v1797085032/4_2.jpg",
+        "Повний демонтаж старих нашарувань до цегли, суха збірна підлога Knauf, індивідуальне опалення та припливна вентиляція з рекуперацією, поєднана з мінімалістичним оздобленням."
+      ),
+      makeProj(
+        5,
+        "ЖК Місто Трав · 3-кімнатна",
+        "Франківський р-н",
+        ["newbuild", "designer"],
+        "Новобудова · Дизайнерський",
+        "94 м²",
+        "4 міс.",
+        "$38 500",
+        "https://res.cloudinary.com/perry766/image/upload/v1797085054/5_1.jpg",
+        "https://res.cloudinary.com/perry766/image/upload/v1797085063/5_2.jpg",
+        "Робота за детальним дизайн-проєктом: магнітні трекові системи, тіньові плінтуси, два санвузли з душовими у будівельному виконанні (трапи Geberit) та бездоганне підготування стін під матову фарбу."
+      ),
+      makeProj(
+        6,
+        "ЖК Велика Британія · 1-кімнатна",
+        "Залізничний р-н",
+        ["newbuild", "capital"],
+        "Новобудова · Капітальний",
+        "45 м²",
+        "2.5 міс.",
+        "$15 600",
+        "https://res.cloudinary.com/perry766/image/upload/v1797085087/6_1.jpg",
+        "https://res.cloudinary.com/perry766/image/upload/v1797085099/6_2.jpg",
+        "Оптимальний ремонт під ключ у стислі строки: зональне освітлення, тепла підлога на балконі та у ванній, шпалери під фарбування і швидка здача квартири під заселення."
+      )
     ];
 
     const projectsGrid = document.getElementById("projectsGrid");
+    const PROJECT_IMG_SIZES = "(max-width: 720px) calc(100vw - 48px), (max-width: 1040px) calc(50vw - 36px), 432px";
 
-    function syncBaToggleIndicator(toggle, instant = false) {
-      if (!toggle) return;
-      const indicator = toggle.querySelector(".ba-toggle-indicator");
-      const activeBtn = toggle.querySelector("button.active");
-      if (!indicator || !activeBtn || !activeBtn.offsetWidth) return;
-      if (instant) toggle.classList.add("no-slide");
-      const x = activeBtn.offsetLeft - 4;
-      indicator.style.width = `${activeBtn.offsetWidth}px`;
-      indicator.style.transform = `translateX(${x}px)`;
-      toggle.classList.add("has-indicator");
-      if (instant) {
-        void toggle.offsetWidth;
-        toggle.classList.remove("no-slide");
-      }
-    }
-
-    function syncAllBaToggleIndicators(instant = true) {
-      document.querySelectorAll("#projectsGrid .ba-toggle").forEach(toggle => {
-        syncBaToggleIndicator(toggle, instant);
-      });
+    function hydrateBeforeImg(mediaEl) {
+      const beforeImg = mediaEl?.querySelector(".project-media-layer--before img[data-src]");
+      if (!beforeImg || beforeImg.dataset.hydrated === "true") return;
+      beforeImg.dataset.hydrated = "true";
+      if (beforeImg.dataset.srcset) beforeImg.srcset = beforeImg.dataset.srcset;
+      beforeImg.src = beforeImg.dataset.src;
     }
 
     function renderProjects(filter = "all", animateFilter = false) {
-      projectsGrid.innerHTML = "";
+      const frag = document.createDocumentFragment();
       let visibleIdx = 0;
       projectsData.forEach(proj => {
         const matches = filter === "all" || proj.categories.includes(filter);
@@ -6058,15 +5846,15 @@
         card.innerHTML = `
           <div class="project-media">
             <div class="project-media-layer project-media-layer--after is-active">
-              <img src="${proj.afterThumb}" srcset="${proj.afterThumb} 640w, ${proj.afterImg} 1280w" sizes="(max-width: 720px) calc(100vw - 48px), (max-width: 1040px) 50vw, 440px" width="1280" height="714" loading="lazy" alt="${proj.title} — після ремонту" decoding="async" referrerPolicy="no-referrer" />
+              <img src="${proj.afterMid}" srcset="${proj.afterSm} 480w, ${proj.afterMid} 720w, ${proj.afterLg} 960w" sizes="${PROJECT_IMG_SIZES}" width="960" height="536" loading="lazy" alt="${proj.title} — після ремонту" decoding="async" referrerPolicy="no-referrer" />
             </div>
             <div class="project-media-layer project-media-layer--before">
-              <img src="${proj.beforeThumb}" srcset="${proj.beforeThumb} 640w, ${proj.beforeImg} 1280w" sizes="(max-width: 720px) calc(100vw - 48px), (max-width: 1040px) 50vw, 440px" width="1280" height="714" loading="lazy" alt="${proj.title} — до ремонту" decoding="async" referrerPolicy="no-referrer" />
+              <img data-src="${proj.beforeMid}" data-srcset="${proj.beforeSm} 480w, ${proj.beforeMid} 720w, ${proj.beforeLg} 960w" sizes="${PROJECT_IMG_SIZES}" width="960" height="536" loading="lazy" alt="${proj.title} — до ремонту" decoding="async" referrerPolicy="no-referrer" />
             </div>
             <div class="ba-toggle">
               <span class="ba-toggle-indicator" aria-hidden="true"></span>
-              <button type="button" class="active" data-mode="after">Після</button>
-              <button type="button" data-mode="before">До</button>
+              <button type="button" class="active" aria-pressed="true" data-mode="after">Після</button>
+              <button type="button" aria-pressed="false" data-mode="before">До</button>
             </div>
           </div>
           <div class="project-body">
@@ -6117,22 +5905,29 @@
             </div>
           </div>
         `;
-        projectsGrid.appendChild(card);
+        frag.appendChild(card);
       });
-      requestAnimationFrame(() => syncAllBaToggleIndicators(true));
+      projectsGrid.replaceChildren(frag);
     }
 
     renderProjects();
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => syncAllBaToggleIndicators(true));
-    }
-    window.addEventListener("resize", () => syncAllBaToggleIndicators(true), { passive: true });
+
+    ["pointerenter", "focusin", "touchstart"].forEach(evtName => {
+      projectsGrid.addEventListener(evtName, e => {
+        const card = e.target.closest(".project-card");
+        if (card) hydrateBeforeImg(card.querySelector(".project-media"));
+      }, { passive: true, capture: true });
+    });
 
     document.querySelectorAll(".filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          const isCurrent = b === btn;
+          b.classList.toggle("active", isCurrent);
+          b.setAttribute("aria-pressed", isCurrent ? "true" : "false");
+        });
         renderProjects(btn.dataset.filter, true);
+        if (typeof scheduleLayoutMeasure === "function") scheduleLayoutMeasure();
       });
     });
 
@@ -6146,9 +5941,14 @@
         const beforeLayer = media.querySelector(".project-media-layer--before");
         const isBefore = modeBtn.dataset.mode === "before";
 
-        toggle.querySelectorAll("button").forEach(b => b.classList.remove("active"));
-        modeBtn.classList.add("active");
-        syncBaToggleIndicator(toggle, false);
+        if (isBefore) hydrateBeforeImg(media);
+
+        toggle.querySelectorAll("button").forEach(b => {
+          const isCurrent = b === modeBtn;
+          b.classList.toggle("active", isCurrent);
+          b.setAttribute("aria-pressed", isCurrent ? "true" : "false");
+        });
+        toggle.classList.toggle("is-before", isBefore);
 
         if (afterLayer && beforeLayer) {
           afterLayer.classList.toggle("is-active", !isBefore);
@@ -6214,7 +6014,6 @@
     const nextStepBtn = document.getElementById("nextStepBtn");
     const calcNav = document.getElementById("calcNav");
     const calcResult = document.getElementById("calcResult");
-    const calcProgressWrap = document.getElementById("calcProgressWrap");
 
     const calcWrapper = document.querySelector(".calc-wrapper");
     const calcMetaRow = document.getElementById("calcMetaRow");
@@ -6255,25 +6054,18 @@
         calcWrapper.style.setProperty("--step-base", "0ms");
       }
       let activeQuestion = "";
-      let activeStepEl = null;
       document.querySelectorAll(".quiz-step").forEach(el => {
         const isCurrent = Number(el.dataset.step) === quizState.step;
-        el.classList.remove("active");
+        el.classList.toggle("active", isCurrent);
         if (isCurrent) {
-          activeStepEl = el;
           activeQuestion = el.dataset.question || "";
         }
       });
-      if (activeStepEl) {
-        void activeStepEl.offsetWidth;
-        activeStepEl.classList.add("active");
-      }
       if (quizQuestionHeading && activeQuestion) {
         quizQuestionHeading.textContent = activeQuestion;
         if (animateStep && !calcReducedMotion) {
           quizQuestionHeading.classList.remove("quiz-q-anim");
-          void quizQuestionHeading.offsetWidth;
-          quizQuestionHeading.classList.add("quiz-q-anim");
+          requestAnimationFrame(() => quizQuestionHeading.classList.add("quiz-q-anim"));
         }
       }
       const prevPct = parseFloat(stepPercent.textContent) || 0;
@@ -6287,13 +6079,12 @@
       } else {
         stepPercent.textContent = `${pct}%`;
       }
-      calcBarFill.style.width = `${pct}%`;
+      calcBarFill.style.transform = `scaleX(${(pct / 100).toFixed(4)})`;
       const wasBackHidden = prevStepBtn.style.display === "none";
       prevStepBtn.style.display = quizState.step === 1 ? "none" : "inline-flex";
       if (quizState.step > 1 && wasBackHidden && animateStep && !calcReducedMotion) {
         prevStepBtn.classList.remove("calc-btn-enter");
-        void prevStepBtn.offsetWidth;
-        prevStepBtn.classList.add("calc-btn-enter");
+        requestAnimationFrame(() => prevStepBtn.classList.add("calc-btn-enter"));
       }
       if (nextStepLabel) {
         nextStepLabel.textContent = quizState.step === totalSteps ? "Показати вартість" : "Далі";
@@ -6376,8 +6167,7 @@
       calcNav.style.display = "none";
       if (calcMetaRow) calcMetaRow.style.display = "none";
       calcResult.classList.remove("active");
-      void calcResult.offsetWidth;
-      calcResult.classList.add("active");
+      requestAnimationFrame(() => calcResult.classList.add("active"));
 
       const baseTotal = Math.round(quizState.area * quizState.ratePerSqm * quizState.propertyMult + quizState.addonsCost);
       const minTotal = Math.round((baseTotal * 0.93) / 100) * 100;
@@ -6449,6 +6239,7 @@
         const item = btn.parentElement;
         const body = item.querySelector(".faq-body");
         const isOpen = item.classList.contains("open");
+        const targetHeight = !isOpen ? body.scrollHeight : 0;
 
         document.querySelectorAll(".faq-item").forEach(i => {
           i.classList.remove("open");
@@ -6459,7 +6250,10 @@
         if (!isOpen) {
           item.classList.add("open");
           btn.setAttribute("aria-expanded", "true");
-          body.style.maxHeight = body.scrollHeight + "px";
+          body.style.maxHeight = targetHeight + "px";
+        }
+        if (typeof scheduleLayoutMeasure === "function") {
+          setTimeout(scheduleLayoutMeasure, 420);
         }
       });
     });
@@ -6537,8 +6331,37 @@
     });
 
     // ---------- 5. ADAPTIVE & LAZY VIDEO + FORMS & TOAST ----------
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const heroBgVideo = document.getElementById("heroBgVideo");
+    if (heroBgVideo && !prefersReducedMotion && !navigator.connection?.saveData) {
+      const hydrateHeroVideo = () => {
+        if (heroBgVideo.dataset.loaded === "true") return;
+        heroBgVideo.dataset.loaded = "true";
+        heroBgVideo.querySelectorAll("source[data-src]").forEach(source => {
+          source.src = source.dataset.src;
+        });
+        const markHeroVideoReady = () => heroBgVideo.classList.add("is-ready");
+        heroBgVideo.addEventListener("loadeddata", markHeroVideoReady, { once: true });
+        heroBgVideo.addEventListener("canplay", markHeroVideoReady, { once: true });
+        heroBgVideo.load();
+        heroBgVideo.play().catch(() => { });
+      };
+      const scheduleHeroVideo = () => {
+        if ("requestIdleCallback" in window) {
+          requestIdleCallback(() => setTimeout(hydrateHeroVideo, 450), { timeout: 2500 });
+        } else {
+          setTimeout(hydrateHeroVideo, 900);
+        }
+      };
+      if (document.readyState === "complete") {
+        scheduleHeroVideo();
+      } else {
+        window.addEventListener("load", scheduleHeroVideo, { once: true });
+      }
+    }
+
     const processLazyVideo = document.getElementById("processLazyVideo");
-    if (processLazyVideo) {
+    if (processLazyVideo && !prefersReducedMotion && !navigator.connection?.saveData) {
       const loadProcessVideo = () => {
         if (processLazyVideo.dataset.loaded === "true") return;
         processLazyVideo.dataset.loaded = "true";
@@ -6623,6 +6446,7 @@
         }
       });
     });
+
     // ---------- 6. STICKY HEADER SCROLL STATE, PROGRESS BAR, SCROLLSPY & REVEAL ----------
     const siteHeader = document.querySelector(".header");
     const scrollProgressBar = document.getElementById("scrollProgress");
@@ -6631,9 +6455,31 @@
       .map(link => {
         const id = link.getAttribute("href").slice(1);
         const section = document.getElementById(id);
-        return section ? { id, link, section } : null;
+        return section ? { id, link, section, top: 0 } : null;
       })
       .filter(Boolean);
+
+    let cachedScrollRange = 0;
+    let cachedInnerHeight = window.innerHeight;
+    let measureRaf = 0;
+
+    function measureLayoutMetrics() {
+      measureRaf = 0;
+      cachedInnerHeight = window.innerHeight;
+      cachedScrollRange = Math.max(0, document.documentElement.scrollHeight - cachedInnerHeight);
+      const scrollY = window.scrollY;
+      trackedSections.forEach(item => {
+        item.top = item.section.getBoundingClientRect().top + scrollY;
+      });
+    }
+
+    function scheduleLayoutMeasure() {
+      if (measureRaf) return;
+      measureRaf = requestAnimationFrame(() => {
+        measureLayoutMetrics();
+        onScrollUpdate();
+      });
+    }
 
     let scrollTicking = false;
     function onScrollUpdate() {
@@ -6643,17 +6489,16 @@
       }
 
       if (scrollProgressBar) {
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const progress = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
+        const progress = cachedScrollRange > 0 ? Math.min(1, Math.max(0, y / cachedScrollRange)) : 0;
         scrollProgressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
         scrollProgressBar.classList.toggle("active", y > 24);
       }
 
       if (trackedSections.length) {
-        const probeY = y + Math.min(240, window.innerHeight * 0.32);
+        const probeY = y + Math.min(240, cachedInnerHeight * 0.32);
         let activeId = "";
         for (const item of trackedSections) {
-          if (item.section.offsetTop <= probeY) {
+          if (item.top <= probeY) {
             activeId = item.id;
           }
         }
@@ -6670,10 +6515,8 @@
         requestAnimationFrame(onScrollUpdate);
       }
     }, { passive: true });
-    onScrollUpdate();
-
-    // Fast Scroll-Reveal Observer & Video-Physics Factoid Choreography
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.addEventListener("resize", scheduleLayoutMeasure, { passive: true });
+    window.addEventListener("load", scheduleLayoutMeasure, { once: true });
 
     // ---------- 7. SMOOTH ANCHOR SCROLL WITH FIXED HEADER OFFSET ----------
     function getHeaderScrollOffset() {
@@ -6755,6 +6598,7 @@
     }
 
     if (!prefersReducedMotion && "IntersectionObserver" in window) {
+      const revealInitAt = performance.now();
       document.documentElement.classList.add("motion-ready");
 
       const heroSocialCount = document.querySelector(".hero-avatar-count[data-count-target]");
@@ -6780,20 +6624,15 @@
           });
         };
 
-        const factoidRect = factoidCard.getBoundingClientRect();
-        if (factoidRect.top < window.innerHeight * 0.96) {
-          triggerFactoid(320);
-        } else {
-          const factoidObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-              if (entry.isIntersecting) {
-                triggerFactoid(0);
-                observer.unobserve(entry.target);
-              }
-            });
-          }, { threshold: 0.14, rootMargin: "0px 0px -24px 0px" });
-          factoidObserver.observe(factoidCard);
-        }
+        const factoidObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const isInitialVisible = (performance.now() - revealInitAt) < 450;
+            triggerFactoid(isInitialVisible ? 320 : 0);
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: 0.14, rootMargin: "0px 0px -24px 0px" });
+        factoidObserver.observe(factoidCard);
       }
 
       const projectsHead = document.querySelector(".projects-head-centered");
@@ -6816,19 +6655,7 @@
         }, { threshold: 0.08, rootMargin: "0px 0px -32px 0px" });
 
         [projectsHead, projectsFilterBar, projectsGridEl].forEach(target => {
-          if (!target) return;
-          const rect = target.getBoundingClientRect();
-          if (rect.top < window.innerHeight * 0.96) {
-            if (target === projectsGridEl) {
-              projectsGridEl.querySelectorAll(".project-card:not(.hidden)").forEach(card => {
-                card.classList.add("is-visible");
-              });
-            } else {
-              target.classList.add("is-visible");
-            }
-          } else {
-            projectsObserver.observe(target);
-          }
+          if (target) projectsObserver.observe(target);
         });
       }
 
@@ -6871,19 +6698,7 @@
         }, { threshold: 0.08, rootMargin: "0px 0px -32px 0px" });
 
         [processHead, processMedia, processRightCol, processExcluded].forEach(target => {
-          if (!target) return;
-          const rect = target.getBoundingClientRect();
-          if (rect.top < window.innerHeight * 0.96) {
-            if (target === processRightCol) {
-              triggerSteps();
-            } else if (target === processExcluded) {
-              triggerExcluded();
-            } else {
-              target.classList.add("is-visible");
-            }
-          } else {
-            processObserver.observe(target);
-          }
+          if (target) processObserver.observe(target);
         });
       }
 
@@ -6901,19 +6716,14 @@
           }
         };
 
-        const calcRect = calcWrapper.getBoundingClientRect();
-        if (calcRect.top < window.innerHeight * 0.96) {
-          triggerCalcReveal();
-        } else {
-          const calcObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-              if (!entry.isIntersecting) return;
-              triggerCalcReveal();
-              observer.unobserve(entry.target);
-            });
-          }, { threshold: 0.08, rootMargin: "0px 0px -32px 0px" });
-          calcObserver.observe(calcWrapper);
-        }
+        const calcObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            triggerCalcReveal();
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: 0.08, rootMargin: "0px 0px -32px 0px" });
+        calcObserver.observe(calcWrapper);
       }
 
       const guaranteesHead = document.querySelector(".guarantees-head-centered");
@@ -6936,19 +6746,7 @@
         }, { threshold: 0.08, rootMargin: "0px 0px -32px 0px" });
 
         [guaranteesHead, guaranteesGrid, docsBanner].forEach(target => {
-          if (!target) return;
-          const rect = target.getBoundingClientRect();
-          if (rect.top < window.innerHeight * 0.96) {
-            if (target === guaranteesGrid) {
-              guaranteesGrid.querySelectorAll(".guarantee-card").forEach(card => {
-                card.classList.add("is-visible");
-              });
-            } else {
-              target.classList.add("is-visible");
-            }
-          } else {
-            guaranteesObserver.observe(target);
-          }
+          if (target) guaranteesObserver.observe(target);
         });
       }
 
@@ -6971,19 +6769,7 @@
         }, { threshold: 0.08, rootMargin: "0px 0px -32px 0px" });
 
         [teamHead, teamGrid].forEach(target => {
-          if (!target) return;
-          const rect = target.getBoundingClientRect();
-          if (rect.top < window.innerHeight * 0.96) {
-            if (target === teamGrid) {
-              teamGrid.querySelectorAll(".team-card").forEach(card => {
-                card.classList.add("is-visible");
-              });
-            } else {
-              target.classList.add("is-visible");
-            }
-          } else {
-            teamObserver.observe(target);
-          }
+          if (target) teamObserver.observe(target);
         });
       }
 
@@ -6991,19 +6777,14 @@
       const reviewCards = Array.from(document.querySelectorAll(".review-bento-card"));
 
       if (reviewsHead) {
-        const revHeadRect = reviewsHead.getBoundingClientRect();
-        if (revHeadRect.top < window.innerHeight * 0.96) {
-          reviewsHead.classList.add("is-visible");
-        } else {
-          const revHeadObs = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-              if (!entry.isIntersecting) return;
-              reviewsHead.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            });
-          }, { threshold: 0.1, rootMargin: "0px 0px -32px 0px" });
-          revHeadObs.observe(reviewsHead);
-        }
+        const revHeadObs = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            reviewsHead.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: 0.1, rootMargin: "0px 0px -32px 0px" });
+        revHeadObs.observe(reviewsHead);
       }
 
       if (reviewCards.length) {
@@ -7018,17 +6799,7 @@
           });
         }, { threshold: 0.08, rootMargin: "0px 0px -32px 0px" });
 
-        let initialIdx = 0;
-        reviewCards.forEach(card => {
-          const rect = card.getBoundingClientRect();
-          if (rect.top < window.innerHeight * 0.96) {
-            card.style.setProperty("--rv-delay", `${initialIdx * 85}ms`);
-            card.classList.add("is-visible");
-            initialIdx++;
-          } else {
-            revCardsObs.observe(card);
-          }
-        });
+        reviewCards.forEach(card => revCardsObs.observe(card));
       }
 
       const faqHead = document.querySelector(".faq-head-centered");
@@ -7051,19 +6822,7 @@
         }, { threshold: 0.08, rootMargin: "0px 0px -32px 0px" });
 
         [faqHead, faqSidebar, faqList].forEach(target => {
-          if (!target) return;
-          const rect = target.getBoundingClientRect();
-          if (rect.top < window.innerHeight * 0.96) {
-            if (target === faqList) {
-              faqList.querySelectorAll(".faq-item").forEach(item => {
-                item.classList.add("is-visible");
-              });
-            } else {
-              target.classList.add("is-visible");
-            }
-          } else {
-            faqObserver.observe(target);
-          }
+          if (target) faqObserver.observe(target);
         });
       }
 
@@ -7100,37 +6859,24 @@
         }, { threshold: 0.08, rootMargin: "0px 0px -32px 0px" });
 
         [ctaBlueCard, contactsInfoCard].forEach(target => {
-          if (!target) return;
-          const rect = target.getBoundingClientRect();
-          if (rect.top < window.innerHeight * 0.96) {
-            if (target === ctaBlueCard) {
-              triggerCtaCard();
-            } else {
-              triggerInfoCard();
-            }
-          } else {
-            contactsObserver.observe(target);
-          }
+          if (target) contactsObserver.observe(target);
         });
       }
 
       const footerCard = document.querySelector(".footer-card");
       if (footerCard) {
-        const footerRect = footerCard.getBoundingClientRect();
-        if (footerRect.top < window.innerHeight * 0.98) {
-          footerCard.classList.add("is-visible");
-        } else {
-          const footerObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-              if (!entry.isIntersecting) return;
-              footerCard.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            });
-          }, { threshold: 0.05, rootMargin: "0px" });
-          footerObserver.observe(footerCard);
-        }
+        const footerObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            footerCard.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: 0.05, rootMargin: "0px" });
+        footerObserver.observe(footerCard);
       }
     }
+
+    scheduleLayoutMeasure();
   </script>
 </body>
 
